@@ -1,0 +1,95 @@
+﻿===== PACKAGE CONFIG =====
+{
+  "name": "redefine-realtors-replica",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint"
+  },
+  "dependencies": {
+    "next": "16.4.3",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.3",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  }
+}
+
+
+===== ROOT FILES =====
+
+Mode   Name             
+----   ----             
+d--h-- .git             
+d----- .next            
+d----- node_modules     
+d----- public           
+d----- src              
+-a---- .gitignore       
+-a---- AGENTS.md        
+-a---- eslint.config.mjs
+-a---- next-env.d.ts    
+-a---- next.config.ts   
+-a---- package-lock.json
+-a---- package.json     
+-a---- README.md        
+-a---- tsconfig.json    
+
+
+
+
+===== APP FILES =====
+
+FullName                                                            
+--------                                                            
+C:\Users\AKASH\Desktop\redefine-realtors-replica\src\app\favicon.ico
+C:\Users\AKASH\Desktop\redefine-realtors-replica\src\app\globals.css
+C:\Users\AKASH\Desktop\redefine-realtors-replica\src\app\layout.tsx 
+C:\Users\AKASH\Desktop\redefine-realtors-replica\src\app\page.tsx   
+
+
+
+
+===== PUBLIC ASSETS =====
+
+FullName                                                          
+--------                                                          
+C:\Users\AKASH\Desktop\redefine-realtors-replica\public\file.svg  
+C:\Users\AKASH\Desktop\redefine-realtors-replica\public\globe.svg 
+C:\Users\AKASH\Desktop\redefine-realtors-replica\public\next.svg  
+C:\Users\AKASH\Desktop\redefine-realtors-replica\public\vercel.svg
+C:\Users\AKASH\Desktop\redefine-realtors-replica\public\window.svg
+
+
+
+
+===== VERSIONS =====
+v24.16.0
+11.13.0
+
+===== DEPENDENCIES =====
+redefine-realtors-replica@0.1.0 C:\Users\AKASH\Desktop\redefine-realtors-replica
+Γö£ΓöÇΓöÇ @tailwindcss/turbopack@4.3.3
+Γö£ΓöÇΓöÇ @types/node@20.19.43
+Γö£ΓöÇΓöÇ @types/react-dom@19.3.0
+Γö£ΓöÇΓöÇ @types/react@19.3.0
+Γö£ΓöÇΓöÇ eslint-config-next@16.4.3
+Γö£ΓöÇΓöÇ eslint@9.39.5
+Γö£ΓöÇΓöÇ next@16.4.3
+Γö£ΓöÇΓöÇ react-dom@19.3.0
+Γö£ΓöÇΓöÇ react@19.3.0
+Γö£ΓöÇΓöÇ tailwindcss@4.3.3
+ΓööΓöÇΓöÇ typescript@5.9.3
+
+

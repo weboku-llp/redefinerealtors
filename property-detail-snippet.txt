@@ -1,0 +1,76 @@
+﻿        <div className="property-detail__hero-content">
+          <Link
+            href="/properties/"
+            className="property-detail__back"
+          >
+            â† All Properties
+          </Link>
+
+          <span className="property-detail__eyebrow">
+            REDEFINE REALTORS Â· PROPERTY DETAILS
+          </span>
+
+          <h1>{property.heroTitle ?? property.title}</h1>
+
+          <p>{property.location}</p>
+        </div>
+      </section>
+
+      <div className="property-detail__body">
+        {/* Project Introduction */}
+        <section className="property-detail__intro">
+          <div>
+            <span className="property-detail__eyebrow property-detail__eyebrow--dark">
+              EXPLORE THE PROJECT
+            </span>
+
+            <h2>{property.fullTitle}</h2>
+
+            <p>{property.description}</p>
+          </div>
+
+          <aside className="property-detail__quick-info">
+            <span>PROJECT LOCATION</span>
+
+            <strong>{property.location}</strong>
+
+            {property.rera && (
+              <>
+                <span>RERA REGISTRATION</span>
+                <strong>{property.rera}</strong>
+              </>
+            )}
+
+            <Link
+              href="/contact/"
+              className="property-detail__enquire"
+            >
+              Enquire Now <span aria-hidden="true">â†’</span>
+            </Link>
+          </aside>
+        </section>
+
+        {/* Project Highlights */}
+        <section className="property-detail__highlights">
+          <div className="property-detail__section-heading">
+            <span className="property-detail__eyebrow property-detail__eyebrow--dark">
+              AT A GLANCE
+            </span>
+
+            <h2>Project Highlights</h2>
+          </div>
+
+          <ul>
+            {property.highlights.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </section>
+
+        {/* Property Article Sections */}
+        <PropertySections sections={property.sections} />
+
+        {/* The Elite Floor Plan */}
+        {isElite && <TheEliteMedia />}
+
+        {/* Frequently Asked Questions */}

@@ -1,0 +1,155 @@
+[data-reveal] {
+  --reveal-duration: 820ms;
+  --reveal-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  opacity: 0;
+  will-change: opacity, transform, filter, clip-path;
+  transition:
+    opacity var(--reveal-duration) var(--reveal-ease),
+    transform var(--reveal-duration) var(--reveal-ease),
+    filter var(--reveal-duration) var(--reveal-ease),
+    clip-path calc(var(--reveal-duration) + 80ms) var(--reveal-ease);
+}
+
+[data-reveal].is-inview {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  clip-path: inset(0 0 0 0);
+}
+
+/* Soft rise */
+[data-reveal="fade-up"] {
+  transform: translate3d(0, 42px, 0);
+}
+
+/* Drift from left */
+[data-reveal="fade-left"] {
+  transform: translate3d(-48px, 0, 0);
+}
+
+/* Drift from right */
+[data-reveal="fade-right"] {
+  transform: translate3d(48px, 0, 0);
+}
+
+/* Gentle zoom */
+[data-reveal="zoom-in"] {
+  transform: scale(0.94);
+}
+
+/* Soft blur settle */
+[data-reveal="blur-in"] {
+  transform: translate3d(0, 24px, 0);
+  filter: blur(10px);
+}
+
+/* Curtain clip rise */
+[data-reveal="clip-up"] {
+  transform: translate3d(0, 28px, 0);
+  clip-path: inset(18% 0 0 0);
+}
+
+/* Wide reveal */
+[data-reveal="clip-x"] {
+  transform: translate3d(0, 16px, 0);
+  clip-path: inset(0 12% 0 12%);
+}
+
+/* Slight tilt settle */
+[data-reveal="tilt-in"] {
+  transform: perspective(900px) rotateX(8deg) translate3d(0, 36px, 0);
+  transform-origin: center bottom;
+}
+
+/* Staggered children */
+[data-reveal="stagger-up"] > *,
+[data-reveal="stagger-left"] > *,
+[data-reveal="stagger-scale"] > * {
+  opacity: 0;
+  transition:
+    opacity 700ms var(--reveal-ease),
+    transform 700ms var(--reveal-ease),
+    filter 700ms var(--reveal-ease);
+}
+
+[data-reveal="stagger-up"] > * {
+  transform: translate3d(0, 36px, 0);
+}
+
+[data-reveal="stagger-left"] > * {
+  transform: translate3d(-28px, 18px, 0);
+}
+
+[data-reveal="stagger-scale"] > * {
+  transform: scale(0.92);
+  filter: blur(6px);
+}
+
+[data-reveal="stagger-up"].is-inview > *,
+[data-reveal="stagger-left"].is-inview > *,
+[data-reveal="stagger-scale"].is-inview > * {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+[data-reveal="stagger-up"].is-inview > *:nth-child(1),
+[data-reveal="stagger-left"].is-inview > *:nth-child(1),
+[data-reveal="stagger-scale"].is-inview > *:nth-child(1) {
+  transition-delay: 40ms;
+}
+[data-reveal="stagger-up"].is-inview > *:nth-child(2),
+[data-reveal="stagger-left"].is-inview > *:nth-child(2),
+[data-reveal="stagger-scale"].is-inview > *:nth-child(2) {
+  transition-delay: 110ms;
+}
+[data-reveal="stagger-up"].is-inview > *:nth-child(3),
+[data-reveal="stagger-left"].is-inview > *:nth-child(3),
+[data-reveal="stagger-scale"].is-inview > *:nth-child(3) {
+  transition-delay: 180ms;
+}
+[data-reveal="stagger-up"].is-inview > *:nth-child(4),
+[data-reveal="stagger-left"].is-inview > *:nth-child(4),
+[data-reveal="stagger-scale"].is-inview > *:nth-child(4) {
+  transition-delay: 250ms;
+}
+[data-reveal="stagger-up"].is-inview > *:nth-child(5),
+[data-reveal="stagger-left"].is-inview > *:nth-child(5),
+[data-reveal="stagger-scale"].is-inview > *:nth-child(5) {
+  transition-delay: 320ms;
+}
+[data-reveal="stagger-up"].is-inview > *:nth-child(6),
+[data-reveal="stagger-left"].is-inview > *:nth-child(6),
+[data-reveal="stagger-scale"].is-inview > *:nth-child(6) {
+  transition-delay: 390ms;
+}
+[data-reveal="stagger-up"].is-inview > *:nth-child(7),
+[data-reveal="stagger-left"].is-inview > *:nth-child(7),
+[data-reveal="stagger-scale"].is-inview > *:nth-child(7) {
+  transition-delay: 460ms;
+}
+[data-reveal="stagger-up"].is-inview > *:nth-child(8),
+[data-reveal="stagger-left"].is-inview > *:nth-child(8),
+[data-reveal="stagger-scale"].is-inview > *:nth-child(8) {
+  transition-delay: 530ms;
+}
+
+[data-reveal="stagger-up"],
+[data-reveal="stagger-left"],
+[data-reveal="stagger-scale"] {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  clip-path: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal],
+  [data-reveal] > * {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    clip-path: none !important;
+    transition: none !important;
+  }
+}
