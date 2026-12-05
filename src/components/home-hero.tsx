@@ -18,7 +18,8 @@ type Slide =
 const slides: Slide[] = [
   {
     type: "video",
-    src: "https://www.pexels.com/download/video/2254244/",
+    // Direct CDN MP4 — /download/video/ only returns HTML, so the poster was showing
+    src: "https://videos.pexels.com/video-files/2254244/2254244-hd_1920_1080_24fps.mp4",
     poster:
       "https://images.pexels.com/photos/3408744/pexels-photo-3408744.jpeg?auto=compress&cs=tinysrgb&w=1920",
     label: "Residential",
@@ -34,6 +35,7 @@ export default function HomeHero() {
   const [progress, setProgress] = useState(0);
   const rafRef = useRef<number>(0);
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
 
   const startTimer = () => {
     if (
@@ -68,6 +70,18 @@ export default function HomeHero() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [active]);
 
+  // Keep the hero video playing whenever slide 0 is active
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (active === 0) {
+      video.currentTime = 0;
+      void video.play().catch(() => {});
+    } else {
+      video.pause();
+    }
+  }, [active]);
+
   const goTo = (i: number) => {
     if (intervalRef.current) clearInterval(intervalRef.current);
     cancelAnimationFrame(rafRef.current);
@@ -86,6 +100,7 @@ export default function HomeHero() {
           >
             {s.type === "video" ? (
               <video
+                ref={videoRef}
                 className="hh__video"
                 src={s.src}
                 poster={s.poster}
@@ -93,6 +108,7 @@ export default function HomeHero() {
                 muted
                 loop
                 playsInline
+                preload="auto"
                 aria-hidden="true"
               />
             ) : (
