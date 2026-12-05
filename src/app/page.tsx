@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import SiteHeader from "@/components/site-header";
-import SiteFooter from "@/components/site-footer";
 import HomeHero from "@/components/home-hero";
 import HomeEnquiryForm from "@/components/home-enquiry-form";
 import HomeConcierge from "@/components/home-concierge";
@@ -883,8 +882,6 @@ export default function Home() {
           </div>
         </section>
       </main>
-
-      <SiteFooter />
 
       <HomeConcierge />
     </>

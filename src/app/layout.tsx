@@ -9,6 +9,7 @@ import LeadEnquiryPopup from "@/components/lead-enquiry-popup";
 import CinematicPreloader from "@/components/cinematic-preloader";
 import ScrollReveal from "@/components/scroll-reveal";
 import ScrollToTop from "@/components/scroll-to-top";
+import SiteFooter from "@/components/site-footer";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -55,6 +56,7 @@ export default function RootLayout({
         <CinematicPreloader />
         <ScrollReveal />
         {children}
+        <SiteFooter />
         <FloatingContact />
         <LeadEnquiryPopup />
       </body>

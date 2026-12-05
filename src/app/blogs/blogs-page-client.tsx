@@ -103,42 +103,6 @@ export default function BlogsPageClient() {
         </div>
       </main>
 
-      <footer className={"rb-footer"}>
-        <div className={"rb-footerInner"}>
-          <div className={"rb-footerBrand"}>
-            <Link href="/" aria-label="Redefine Realtors home">
-              <Image
-                src="/images/blogs/redefine-logo-white.svg"
-                alt="Redefine Realtors"
-                width={150}
-                height={70}
-                className={"rb-logo"}
-              />
-            </Link>
-            <p>Redefining the way you discover your next property.</p>
-          </div>
-
-          <div className={"rb-footerColumn"}>
-            <h3>Projects</h3>
-            <Link href="/property/sahu-pearl/">Sahu Pearl</Link>
-            <Link href="/properties/">Omaxe Lucknow</Link>
-            <Link href="/properties/">Purvanchal Royal Atlantis</Link>
-            <Link href="/properties/">Eldeco Yamuna Expressway</Link>
-            <Link href="/properties/">The Elite</Link>
-          </div>
-
-          <div className={"rb-footerColumn"}>
-            <h3>Quick Links</h3>
-            <Link href="/about-us/">About Us</Link>
-            <Link href="/blogs/">Blogs</Link>
-            <Link href="/contact/">Contact Us</Link>
-          </div>
-        </div>
-
-        <div className={"rb-footerBottom"}>
-          © 2026 Redefine Realtors. All rights reserved.
-        </div>
-      </footer>
     </>
   );
 }

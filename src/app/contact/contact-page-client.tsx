@@ -190,38 +190,6 @@ export default function ContactPageClient() {
         </section>
       </main>
 
-      <footer className="cr-contact-footer">
-        <div className="cr-contact-footerInner">
-          <Link href="/" className="cr-contact-footerBrand">
-            <span className="cr-contact-footerMark">R</span>
-            <strong>REDEFINE</strong>
-            <span>REALTORS</span>
-          </Link>
-
-          <div className="cr-contact-footerColumn">
-            <h3>Projects</h3>
-            <Link href="/property/sahu-pearl/">Sahu Pearl</Link>
-            <Link href="/properties/">Omaxe Lucknow</Link>
-            <Link href="/properties/">Purvanchal Royal Atlantis Phase 1 Lucknow</Link>
-            <Link href="/properties/">Eldeco Yamuna Expressway</Link>
-            <Link href="/properties/">The Elite by Rohit Group in Gomti Nagar Extension</Link>
-          </div>
-
-          <div className="cr-contact-footerColumn">
-            <h3>Quick Links</h3>
-            <Link href="/about-us/">About Us</Link>
-            <Link href="/blogs/">Blogs</Link>
-            <Link href="/contact/">Contact Us</Link>
-            <Link href="/privacy-policy/">Privacy Policy</Link>
-            <Link href="/terms-and-conditions/">Terms & Conditions</Link>
-          </div>
-        </div>
-
-        <div className="cr-contact-footerBottom">
-          <span>© 2026 Redefine Realtors. All rights reserved.</span>
-          <a href="tel:+919335167888">+91 93351 67888</a>
-        </div>
-      </footer>
     </>
   );
 }

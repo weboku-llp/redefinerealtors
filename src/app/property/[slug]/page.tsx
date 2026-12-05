@@ -55,30 +55,6 @@ async function PropertyPageContent({
   return (
     <>
       <PropertyDetail property={property} />
-
-      <footer className="inner-footer">
-        <div className="container inner-footer-row">
-          <a className="brand" href="/">
-            <span className="brand-copy">
-              <strong>REDEFINE</strong>
-              <span>R E A L T O R S</span>
-            </span>
-          </a>
-
-          <div className="inner-footer-links">
-            <a href="/about-us/">About Us</a>
-            <a href="/properties/">Properties</a>
-            <a href="/blogs/">Blogs</a>
-            <a href="/contact/">Contact Us</a>
-          </div>
-
-          <a href="tel:+919335167888">+91 93351 67888</a>
-        </div>
-
-        <div className="container inner-footer-bottom">
-          © 2026 Redefine Realtors. All rights reserved.
-        </div>
-      </footer>
     </>
   );
 }

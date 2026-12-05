@@ -10,7 +10,6 @@ import {
   Phone,
 } from "lucide-react";
 import SiteHeader from "@/components/site-header";
-import SiteFooter from "@/components/site-footer";
 import { services } from "@/data/services";
 
 export const metadata: Metadata = {
@@ -205,7 +204,6 @@ export default function ServicesPage() {
         </section>
       </main>
 
-      <SiteFooter />
     </>
   );
 }

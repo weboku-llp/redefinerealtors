@@ -26,7 +26,6 @@ import {
   Users,
 } from "lucide-react";
 import SiteHeader from "@/components/site-header";
-import SiteFooter from "@/components/site-footer";
 import { getServiceBySlug, services } from "@/data/services";
 import { properties } from "@/data/property-data";
 
@@ -348,7 +347,6 @@ export default async function ServiceDetailPage({ params }: PageProps) {
 
       </main>
 
-      <SiteFooter />
     </>
   );
 }

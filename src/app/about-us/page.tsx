@@ -392,57 +392,6 @@ export default function AboutUsPage() {
         </section>
       </main>
 
-      <footer className="about-page__footer">
-        <div className="about-page__shell about-page__footer-grid">
-          <Link href="/" className="about-page__footer-brand">
-            <img
-              src="/images/branding/redefine-logo.svg"
-              alt="Redefine Realtors"
-            />
-            <span>REDEFINE REALTORS</span>
-          </Link>
-
-          <div>
-            <h2>Projects</h2>
-            <ul>
-              {projects.map((project) => (
-                <li key={project.name}>
-                  <Link href={project.href}>{project.name}</Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <h2>Quick Links</h2>
-            <ul>
-              <li>
-                <Link href="/about-us/">About Us</Link>
-              </li>
-              <li>
-                <Link href="/blogs/">Blogs</Link>
-              </li>
-              <li>
-                <Link href="/contact/">Contact Us</Link>
-              </li>
-              <li>
-                <a href="https://redefinerealtors.com/privacy-policy/">
-                  Privacy Policy
-                </a>
-              </li>
-              <li>
-                <a href="https://redefinerealtors.com/terms-conditions/">
-                  Terms &amp; Conditions
-                </a>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <div className="about-page__shell about-page__footer-bottom">
-          <span>© 2026 Redefine Realtors. All rights reserved.</span>
-        </div>
-      </footer>
     </>
   );
 }

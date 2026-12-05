@@ -171,26 +171,6 @@ export default function PropertiesPage() {
         </div>
       </main>
 
-      <footer className="inner-footer">
-        <div className="container inner-footer-row">
-          <Link className="brand" href="/">
-            <span className="brand-copy">
-              <strong>REDEFINE</strong>
-              <span>R E A L T O R S</span>
-            </span>
-          </Link>
-          <div className="inner-footer-links">
-            <Link href="/about-us/">About Us</Link>
-            <Link href="/properties/">Properties</Link>
-            <Link href="/blogs/">Blogs</Link>
-            <Link href="/contact/">Contact Us</Link>
-          </div>
-          <a href="tel:+919335167888">+91 93351 67888</a>
-        </div>
-        <div className="container inner-footer-bottom">
-          © 2026 Redefine Realtors. All rights reserved.
-        </div>
-      </footer>
     </>
   );
 }
