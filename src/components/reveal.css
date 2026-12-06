@@ -1,0 +1,23 @@
+/* Scroll reveal: direct children of a <Reveal> fade up in turn (see reveal.tsx) */
+.pl-rv--hide > * {
+  opacity: 0;
+  transform: translateY(32px);
+}
+
+.pl-rv--in > * {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pl-rv--in > :nth-child(2) { transition-delay: 0.14s; }
+.pl-rv--in > :nth-child(3) { transition-delay: 0.28s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pl-rv--hide > * {
+    opacity: 1;
+    transform: none;
+  }
+}

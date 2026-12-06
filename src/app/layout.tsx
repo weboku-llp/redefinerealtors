@@ -1,8 +1,7 @@
-﻿import "./eldeco-replica.css";
+import "./eldeco-replica.css";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import "./contact/contact-page.css";
 import "./omaxe-page.css";
 import FloatingContact from "@/components/floating-contact";
 import LeadEnquiryPopup from "@/components/lead-enquiry-popup";

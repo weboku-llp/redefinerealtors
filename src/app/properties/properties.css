@@ -948,22 +948,6 @@
 }
 
 /* ---- SCROLL REVEAL (below the fold) ---- */
-.pl-rv--hide > * {
-  opacity: 0;
-  transform: translateY(32px);
-}
-
-.pl-rv--in > * {
-  opacity: 1;
-  transform: translateY(0);
-  transition:
-    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.pl-rv--in > :nth-child(2) { transition-delay: 0.14s; }
-.pl-rv--in > :nth-child(3) { transition-delay: 0.28s; }
-
 .pl-rv--hide .pl-step,
 .pl-rv--hide .pl-faq__item,
 .pl-rv--hide .pl-support li {
@@ -1003,7 +987,6 @@
     animation: none !important;
   }
 
-  .pl-rv--hide > *,
   .pl-rv--hide .pl-step,
   .pl-rv--hide .pl-faq__item,
   .pl-rv--hide .pl-support li {

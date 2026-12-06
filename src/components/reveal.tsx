@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
+import "./reveal.css";
 
 /**
  * Fades its direct children up one after another the first time the block
