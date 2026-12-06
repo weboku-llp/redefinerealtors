@@ -1,6 +1,24 @@
 ﻿"use client";
 
 import { useEffect, useState, type FormEvent } from "react";
+import {
+  ArrowUpRight,
+  Building2,
+  MapPin,
+  Phone,
+  ShieldCheck,
+  X,
+} from "lucide-react";
+import "./lead-enquiry-popup.css";
+
+const REQUIREMENTS = [
+  "Buy a property",
+  "Sell a property",
+  "Rent or lease",
+  "Investment",
+  "Commercial",
+  "Consultation",
+] as const;
 
 export default function LeadEnquiryPopup() {
   const [open, setOpen] = useState(false);
@@ -17,6 +35,24 @@ export default function LeadEnquiryPopup() {
 
     return () => window.clearTimeout(timer);
   }, []);
+
+  // Lock page scroll and allow Escape to close while the popup is open
+  useEffect(() => {
+    if (!open) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("keydown", onKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [open]);
 
   function closePopup() {
     setOpen(false);
@@ -36,8 +72,8 @@ export default function LeadEnquiryPopup() {
       "Hello Redefine Realtors, I would like to enquire about a property.",
       "",
       `Name: ${name}`,
-      `Email: ${email}`,
       `Phone: ${phone}`,
+      `Email: ${email || "Not provided"}`,
       `Requirement: ${requirement}`,
       `Message: ${message || "Not provided"}`,
       "Source: Website Lead Enquiry Popup",
@@ -54,55 +90,69 @@ export default function LeadEnquiryPopup() {
 
   return (
     <div
-      className="rr-lead-overlay"
+      className="lp"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) closePopup();
       }}
     >
       <section
-        className="rr-lead-modal"
+        className="lp__sheet"
         role="dialog"
         aria-modal="true"
-        aria-labelledby="rr-lead-title"
+        aria-labelledby="lp-title"
       >
         <button
-          className="rr-lead-close"
+          className="lp__close"
           type="button"
           onClick={closePopup}
           aria-label="Close enquiry form"
         >
-          ×
+          <X size={18} strokeWidth={1.8} aria-hidden="true" />
         </button>
 
-        <div className="rr-lead-visual">
-          <div className="rr-lead-visual-shade" />
-          <div className="rr-lead-visual-copy">
-            <span className="rr-lead-kicker">REDEFINE REALTORS</span>
-            <span className="rr-lead-visual-rule" />
+        <aside className="lp__aside">
+          <div className="lp__aside-shade" />
+          <div className="lp__aside-copy">
+            <span className="lp__brand">Redefine Realtors</span>
             <h2>Every great journey begins with the right address.</h2>
-            <p>
-              Thoughtful guidance. Exceptional properties.
-              A more considered way to find your place.
-            </p>
-            <span className="rr-lead-location">LUCKNOW · NOIDA</span>
-          </div>
-        </div>
 
-        <div className="rr-lead-content">
-          <div className="rr-lead-heading">
-            <span className="rr-lead-eyebrow">LET'S BEGIN A CONVERSATION</span>
-            <h2 id="rr-lead-title">
+            <ul className="lp__points">
+              <li>
+                <ShieldCheck size={16} strokeWidth={1.8} aria-hidden="true" />
+                <span>RERA registered &middot; UPRERAAGT14935</span>
+              </li>
+              <li>
+                <Building2 size={16} strokeWidth={1.8} aria-hidden="true" />
+                <span>30+ years of combined experience</span>
+              </li>
+              <li>
+                <MapPin size={16} strokeWidth={1.8} aria-hidden="true" />
+                <span>Lucknow &amp; Noida</span>
+              </li>
+            </ul>
+
+            <a className="lp__call" href="tel:+919335167888">
+              <Phone size={14} strokeWidth={1.9} aria-hidden="true" />
+              +91 93351 67888
+            </a>
+          </div>
+        </aside>
+
+        <div className="lp__main">
+          <header className="lp__head">
+            <span className="lp__eyebrow">Let&apos;s begin a conversation</span>
+            <h2 id="lp-title">
               Find your <em>perfect place.</em>
             </h2>
             <p>
-              Tell us a little about what you're looking for.
-              Our property experts are here to help.
+              Tell us what you&apos;re looking for and our property experts
+              will get back to you.
             </p>
-          </div>
+          </header>
 
-          <form className="rr-lead-form" onSubmit={handleSubmit}>
-            <label>
-              FULL NAME
+          <form className="lp__form" onSubmit={handleSubmit}>
+            <label className="lp__field">
+              <span className="lp__label">Full name</span>
               <input
                 name="name"
                 type="text"
@@ -112,70 +162,73 @@ export default function LeadEnquiryPopup() {
               />
             </label>
 
-            <div className="rr-lead-form-row">
-              <label>
-                WORK EMAIL
-                <input
-                  name="email"
-                  type="email"
-                  placeholder="you@example.com"
-                  autoComplete="email"
-                  required
-                />
-              </label>
-
-              <label>
-                PHONE NUMBER
+            <div className="lp__row">
+              <label className="lp__field">
+                <span className="lp__label">Phone number</span>
                 <input
                   name="phone"
                   type="tel"
                   placeholder="+91 XXXXX XXXXX"
                   autoComplete="tel"
                   inputMode="tel"
-                  pattern="[+]?[0-9\s-]{10,15}"
+                  pattern="[+]?[0-9\s\-]{10,15}"
                   title="Enter a valid phone number"
                   required
                 />
               </label>
+
+              <label className="lp__field">
+                <span className="lp__label">
+                  Email <em>optional</em>
+                </span>
+                <input
+                  name="email"
+                  type="email"
+                  placeholder="you@example.com"
+                  autoComplete="email"
+                />
+              </label>
             </div>
 
-            <label>
-              WHAT ARE YOU LOOKING FOR?
-              <select name="requirement" defaultValue="" required>
-                <option value="" disabled>Select your requirement</option>
-                <option value="Buy a property">Buy a property</option>
-                <option value="Sell a property">Sell a property</option>
-                <option value="Rent or lease">Rent or lease</option>
-                <option value="Investment opportunity">Investment opportunity</option>
-                <option value="Commercial property">Commercial property</option>
-                <option value="Property consultation">Property consultation</option>
-              </select>
-            </label>
+            <fieldset className="lp__field lp__chips">
+              <legend className="lp__label">I&apos;m looking to</legend>
+              <div className="lp__chip-list">
+                {REQUIREMENTS.map((item, index) => (
+                  <label className="lp__chip" key={item}>
+                    <input
+                      type="radio"
+                      name="requirement"
+                      value={item}
+                      required={index === 0}
+                    />
+                    <span>{item}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
 
-            <label>
-              YOUR MESSAGE <span className="rr-lead-optional">OPTIONAL</span>
+            <label className="lp__field">
+              <span className="lp__label">
+                Message <em>optional</em>
+              </span>
               <textarea
                 name="message"
-                rows={3}
-                placeholder="Tell us about your preferred location, budget or property..."
+                rows={2}
+                placeholder="Preferred location, budget or property..."
               />
             </label>
 
-            <button className="rr-lead-submit" type="submit">
-              <span>Send Enquiry</span>
-              <span aria-hidden="true">↗</span>
-            </button>
-
-            <p className="rr-lead-privacy">
-              Your details will be used to respond to your property enquiry.
-              Submission continues securely through WhatsApp.
-            </p>
+            <div className="lp__actions">
+              <button className="lp__submit" type="submit">
+                <span>Send Enquiry</span>
+                <ArrowUpRight size={18} strokeWidth={2} aria-hidden="true" />
+              </button>
+              <p className="lp__privacy">
+                Your details are only used to respond to your enquiry. It
+                continues securely through WhatsApp.
+              </p>
+            </div>
           </form>
-
-          <div className="rr-lead-bottom">
-            <span>PERSONAL GUIDANCE. BETTER DECISIONS.</span>
-            <a href="tel:+919335167888">+91 93351 67888</a>
-          </div>
         </div>
       </section>
     </div>

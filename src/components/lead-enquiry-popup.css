@@ -1,0 +1,542 @@
+/* ---- LEAD ENQUIRY POPUP ---- */
+
+.lp {
+  position: fixed;
+  inset: 0;
+  z-index: 100050;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(10, 18, 13, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  animation: lp-fade 0.3s ease both;
+}
+
+.lp__sheet {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  width: min(100%, 960px);
+  max-height: min(720px, calc(100dvh - 48px));
+  overflow: hidden;
+  border: 1px solid rgba(196, 163, 109, 0.4);
+  border-radius: 6px;
+  background: #f7f3ec;
+  color: #1d241f;
+  box-shadow: 0 40px 110px rgba(0, 0, 0, 0.45);
+  animation: lp-rise 0.5s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+/* Close */
+.lp__close {
+  position: absolute;
+  z-index: 5;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid rgba(29, 36, 31, 0.14);
+  border-radius: 50%;
+  background: rgba(247, 243, 236, 0.95);
+  color: #1d241f;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.25s ease;
+}
+
+.lp__close:hover {
+  background: #e9dfcb;
+  transform: rotate(90deg);
+}
+
+/* ---- LEFT PANEL ---- */
+.lp__aside {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  background-color: #1f3228;
+  background-image: url("/images/hero/property-10.jpg");
+  background-position: center;
+  background-size: cover;
+  color: #f7f3ec;
+}
+
+.lp__aside-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(14, 26, 17, 0.25) 0%, rgba(14, 26, 17, 0.55) 40%, rgba(14, 26, 17, 0.94) 100%);
+}
+
+.lp__aside-copy {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  padding: 40px 36px;
+}
+
+.lp__brand {
+  display: inline-block;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #c4a36d;
+  color: #d9bd88;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.lp__aside-copy h2 {
+  max-width: 14ch;
+  margin: 22px 0 0;
+  color: #fff;
+  font-family: var(--font-display, Georgia, "Times New Roman", serif);
+  font-size: clamp(28px, 3vw, 38px);
+  font-weight: 400;
+  line-height: 1.14;
+  letter-spacing: -0.01em;
+}
+
+.lp__points {
+  display: grid;
+  gap: 12px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lp__points li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: rgba(247, 243, 236, 0.86);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.lp__points svg {
+  flex-shrink: 0;
+  color: #d9bd88;
+}
+
+.lp__call {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 26px;
+  padding: 11px 16px;
+  border: 1px solid rgba(217, 189, 136, 0.55);
+  color: #f2e3c4;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.lp__call:hover {
+  background: rgba(217, 189, 136, 0.14);
+  border-color: #d9bd88;
+}
+
+/* ---- RIGHT PANEL ---- */
+.lp__main {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 44px 44px 30px;
+  overscroll-behavior: contain;
+}
+
+.lp__head {
+  margin-bottom: 24px;
+  padding-right: 36px;
+}
+
+.lp__eyebrow {
+  color: #8a6a3d;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.lp__head h2 {
+  margin: 10px 0 8px;
+  color: #1d241f;
+  font-family: var(--font-display, Georgia, "Times New Roman", serif);
+  font-size: clamp(28px, 3vw, 38px);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+}
+
+.lp__head h2 em {
+  color: #a17b4e;
+  font-style: italic;
+}
+
+.lp__head p {
+  max-width: 40ch;
+  margin: 0;
+  color: #6a6f66;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+/* Form */
+.lp__form {
+  display: grid;
+  gap: 16px;
+}
+
+.lp__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.lp__field {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.lp__label {
+  padding: 0;
+  color: #4c5a50;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.lp__label em {
+  margin-left: 4px;
+  color: #9a9a8e;
+  font-size: 10px;
+  font-style: normal;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: none;
+}
+
+.lp__field input[type="text"],
+.lp__field input[type="tel"],
+.lp__field input[type="email"],
+.lp__field textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 13px 14px;
+  border: 1px solid #ddd3c0;
+  border-radius: 8px;
+  outline: none;
+  background: #fff;
+  color: #1d241f;
+  font: inherit;
+  font-size: 15px;
+  line-height: 1.4;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.lp__field input[type="text"],
+.lp__field input[type="tel"],
+.lp__field input[type="email"] {
+  min-height: 48px;
+}
+
+.lp__field textarea {
+  min-height: 72px;
+  resize: vertical;
+}
+
+.lp__field input::placeholder,
+.lp__field textarea::placeholder {
+  color: #a8a89c;
+}
+
+.lp__field input[type="text"]:focus,
+.lp__field input[type="tel"]:focus,
+.lp__field input[type="email"]:focus,
+.lp__field textarea:focus {
+  border-color: #b28d5e;
+  box-shadow: 0 0 0 3px rgba(178, 141, 94, 0.18);
+}
+
+/* Requirement chips */
+.lp__chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.lp__chip {
+  position: relative;
+  cursor: pointer;
+}
+
+.lp__chip input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.lp__chip span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid #ddd3c0;
+  border-radius: 999px;
+  background: #fff;
+  color: #2f3832;
+  font-size: 13.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.lp__chip:hover span {
+  border-color: #b28d5e;
+}
+
+.lp__chip input:checked + span {
+  border-color: #1f3228;
+  background: #1f3228;
+  color: #f7f3ec;
+}
+
+.lp__chip input:focus-visible + span {
+  outline: 2px solid #b28d5e;
+  outline-offset: 2px;
+}
+
+/* Submit */
+.lp__actions {
+  display: grid;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.lp__submit {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 54px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 8px;
+  background: #1f3228;
+  color: #f7f3ec;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.lp__submit svg {
+  color: #d9bd88;
+}
+
+.lp__submit:hover {
+  background: #2c4636;
+  transform: translateY(-1px);
+}
+
+.lp__privacy {
+  margin: 0;
+  color: #8b8b80;
+  font-size: 11.5px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+@keyframes lp-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes lp-rise {
+  from { opacity: 0; transform: translateY(18px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ---- TABLET ---- */
+@media (max-width: 900px) {
+  .lp__main {
+    padding: 40px 30px 26px;
+  }
+
+  .lp__aside-copy {
+    padding: 32px 26px;
+  }
+}
+
+/* ---- MOBILE: bottom sheet ---- */
+@media (max-width: 760px) {
+  .lp {
+    align-items: end;
+    padding: 0;
+  }
+
+  .lp__sheet {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-height: 94dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-width: 1px 0 0;
+    border-radius: 20px 20px 0 0;
+    animation: lp-sheet 0.45s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+  }
+
+  .lp__close {
+    top: 12px;
+    right: 12px;
+    width: 36px;
+    height: 36px;
+    border-color: rgba(255, 255, 255, 0.35);
+    background: rgba(14, 26, 17, 0.55);
+    color: #fff;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+
+  .lp__close:hover {
+    background: rgba(14, 26, 17, 0.8);
+  }
+
+  .lp__aside {
+    flex-shrink: 0;
+    min-height: 132px;
+    background-position: center 40%;
+  }
+
+  .lp__aside-shade {
+    background:
+      linear-gradient(180deg, rgba(14, 26, 17, 0.35) 0%, rgba(14, 26, 17, 0.9) 100%);
+  }
+
+  .lp__aside-copy {
+    padding: 22px 20px 18px;
+  }
+
+  .lp__brand {
+    padding-bottom: 8px;
+    font-size: 10px;
+  }
+
+  .lp__aside-copy h2 {
+    max-width: 22ch;
+    margin-top: 12px;
+    font-size: 21px;
+    line-height: 1.2;
+  }
+
+  .lp__points,
+  .lp__call {
+    display: none;
+  }
+
+  .lp__main {
+    overflow: visible;
+    padding: 22px 18px 0;
+  }
+
+  .lp__head {
+    margin-bottom: 18px;
+    padding-right: 0;
+  }
+
+  .lp__head h2 {
+    font-size: 27px;
+  }
+
+  .lp__head p {
+    font-size: 13.5px;
+  }
+
+  .lp__form {
+    gap: 14px;
+  }
+
+  /* 16px inputs stop iOS from zooming the page on focus */
+  .lp__field input[type="text"],
+  .lp__field input[type="tel"],
+  .lp__field input[type="email"],
+  .lp__field textarea {
+    font-size: 16px;
+  }
+
+  .lp__field input[type="text"],
+  .lp__field input[type="tel"],
+  .lp__field input[type="email"] {
+    min-height: 50px;
+  }
+
+  .lp__chip-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lp__chip span {
+    justify-content: center;
+    width: 100%;
+    min-height: 44px;
+    padding: 0 10px;
+  }
+
+  /* Submit stays visible while the form scrolls */
+  .lp__actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    margin: 4px -18px 0;
+    padding: 12px 18px calc(14px + env(safe-area-inset-bottom));
+    border-top: 1px solid #e6dcc9;
+    background: rgba(247, 243, 236, 0.97);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  .lp__privacy {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 400px) {
+  .lp__row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@keyframes lp-sheet {
+  from { opacity: 0.6; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp,
+  .lp__sheet {
+    animation: none !important;
+  }
+}

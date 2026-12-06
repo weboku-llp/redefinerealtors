@@ -339,6 +339,37 @@
   }
 }
 
+/* Mobile: text spans the full width, so darken the whole slide (backdrop) */
+@media (max-width: 800px) {
+  .hh__veil {
+    background:
+      linear-gradient(180deg,
+        rgba(5, 12, 8, 0.62) 0%,
+        rgba(5, 12, 8, 0.66) 40%,
+        rgba(5, 12, 8, 0.82) 100%
+      );
+  }
+
+  .hh__h1,
+  .hh__sub,
+  .hh__badge {
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+  }
+
+  .hh__sub {
+    color: rgba(240, 235, 224, 0.86);
+  }
+
+  .hh__tagline {
+    background: rgba(5, 12, 8, 0.45);
+    color: rgba(240, 235, 224, 0.92);
+  }
+
+  .hh__badge {
+    background: rgba(5, 12, 8, 0.5);
+  }
+}
+
 @media (max-width: 540px) {
   .hh__h1 {
     font-size: clamp(2rem, 9vw, 2.6rem);
