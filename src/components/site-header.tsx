@@ -194,9 +194,15 @@ export default function SiteHeader() {
   }, [open, mega, clearHideTimer]);
 
   useEffect(() => {
-    const onPointerDown = (event: MouseEvent) => {
-      if (!headerRef.current?.contains(event.target as Node)) {
+    // Tapping/clicking anywhere except the menu itself closes everything
+    const onPointerDown = (event: PointerEvent) => {
+      const target = event.target as Element | null;
+      const insideMenu = target?.closest(
+        ".rr-header__nav, .rr-header__mega, .rr-header__burger"
+      );
+      if (!insideMenu) {
         setMega(null);
+        setOpen(false);
       }
     };
 
@@ -207,10 +213,10 @@ export default function SiteHeader() {
       }
     };
 
-    document.addEventListener("mousedown", onPointerDown);
+    document.addEventListener("pointerdown", onPointerDown);
     document.addEventListener("keydown", onKeyDown);
     return () => {
-      document.removeEventListener("mousedown", onPointerDown);
+      document.removeEventListener("pointerdown", onPointerDown);
       document.removeEventListener("keydown", onKeyDown);
     };
   }, []);
