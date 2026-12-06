@@ -1,6 +1,8 @@
 "use client";
 
 import type { FormEvent } from "react";
+import { ArrowUpRight } from "lucide-react";
+import "./book-property-visit-form.css";
 
 const WHATSAPP_NUMBER = "919335167888";
 
@@ -30,35 +32,51 @@ export default function BookPropertyVisitForm() {
   }
 
   return (
-    <form className="book-visit-form" onSubmit={handleSubmit}>
-      <div className="book-visit-form__heading">
-        <span>PERSONALISED PROPERTY ASSISTANCE</span>
-        <h2 id="booking-title">Book a Property Visit</h2>
-        <p>Share your details and our team will help arrange your visit.</p>
+    <form className="bvf" onSubmit={handleSubmit} aria-labelledby="booking-title">
+      <div className="bvf__head">
+        <span>Personalised property assistance</span>
+        <h2 id="booking-title">Book a property visit</h2>
+        <p>Share your details and our team will arrange your visit.</p>
       </div>
 
-      <label htmlFor="visit-name">Name</label>
-      <input id="visit-name" name="name" type="text" placeholder="Your full name" autoComplete="name" required />
+      <label className="bvf__field" htmlFor="visit-name">
+        <span>Name</span>
+        <input id="visit-name" name="name" type="text" placeholder="Your full name" autoComplete="name" required />
+      </label>
 
-      <label htmlFor="visit-phone">Phone</label>
-      <input id="visit-phone" name="phone" type="tel" placeholder="Your phone number" autoComplete="tel" inputMode="tel" pattern="[+]?[0-9\s()-]{8,18}" title="Enter a valid phone number" required />
+      <div className="bvf__row">
+        <label className="bvf__field" htmlFor="visit-phone">
+          <span>Phone</span>
+          <input id="visit-phone" name="phone" type="tel" placeholder="+91 XXXXX XXXXX" autoComplete="tel" inputMode="tel" pattern="[+]?[0-9\s()\-]{8,18}" title="Enter a valid phone number" required />
+        </label>
 
-      <label htmlFor="visit-email">Email <span>(optional)</span></label>
-      <input id="visit-email" name="email" type="email" placeholder="Your email address" autoComplete="email" />
+        <label className="bvf__field" htmlFor="visit-email">
+          <span>Email <em>optional</em></span>
+          <input id="visit-email" name="email" type="email" placeholder="you@example.com" autoComplete="email" />
+        </label>
+      </div>
 
-      <label htmlFor="visit-property">Interested in</label>
-      <select id="visit-property" name="property" defaultValue="">
-        <option value="" disabled>Select a property</option>
-        <option>The Elite by Rohit Group</option>
-        <option>Purvanchal Royal Atlantis Phase 1</option>
-        <option>Eldeco Echoes of Eden</option>
-        <option>Omaxe Centre Point</option>
-        <option>Sahu City Pearl</option>
-        <option>Not sure yet — help me choose</option>
-      </select>
+      <label className="bvf__field" htmlFor="visit-property">
+        <span>Interested in</span>
+        <select id="visit-property" name="property" defaultValue="" required>
+          <option value="" disabled>Select a property</option>
+          <option>The Elite by Rohit Group</option>
+          <option>Purvanchal Royal Atlantis Phase 1</option>
+          <option>Eldeco Echoes of Eden</option>
+          <option>Omaxe Centre Point</option>
+          <option>Sahu City Pearl</option>
+          <option>Not sure yet — help me choose</option>
+        </select>
+      </label>
 
-      <button type="submit">Request a Visit <span aria-hidden="true">↗</span></button>
-      <p className="book-visit-form__note">Your request opens in WhatsApp so you can send it directly to our team.</p>
+      <button className="bvf__submit" type="submit">
+        <span>Request a visit</span>
+        <ArrowUpRight size={18} strokeWidth={2} aria-hidden="true" />
+      </button>
+
+      <p className="bvf__note">
+        Your request opens in WhatsApp so you can send it directly to our team.
+      </p>
     </form>
   );
 }

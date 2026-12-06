@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { MapPin, ArrowUpRight } from "lucide-react";
+import { Phone, ShieldCheck, FileText, CalendarCheck } from "lucide-react";
 import SiteHeader from "@/components/site-header";
+import PropertyExplorer from "@/components/property-explorer";
 import BookPropertyVisitForm from "@/components/book-property-visit-form";
+import { listings } from "@/data/listings";
+import "./properties.css";
 
 export const metadata: Metadata = {
   title: "Properties Archive | Redefine Realtors",
@@ -11,166 +14,118 @@ export const metadata: Metadata = {
     "Explore residential and commercial properties from Redefine Realtors, including The Elite, Purvanchal Royal Atlantis, Eldeco, Omaxe and Sahu Pearl.",
 };
 
-const properties = [
+const SUPPORT = [
   {
-    title: "The Elite by Rohit Group",
-    subtitle: "Gomti Nagar Extension, Lucknow",
-    description: "Premium 3 & 4 BHK residences — spacious, low-density tower near Shaheed Path.",
-    tag: "Residential · New Launch",
-    price: "₹2.85 Cr onwards",
-    image: "/images/properties/the-elite.jpg",
-    href: "/property/the-elite-by-rohit-group-in-gomti-nagar-extension-lucknow/",
-    alt: "The Elite by Rohit Group residential development",
-    featured: true,
+    icon: CalendarCheck,
+    title: "Guided site visits",
+    text: "We plan and accompany your visit to every shortlisted project.",
   },
   {
-    title: "Purvanchal Royal Atlantis",
-    subtitle: "CG City, Gomti Nagar Extension",
-    description: "Spacious 5 BHK residences in a landmark development.",
-    tag: "Residential · Premium",
-    price: "On request",
-    image: "/images/properties/purvanchal-royal-atlantis.jpg",
-    href: "/property/purvanchal-royal-atlantis-phase-1-lucknow/",
-    alt: "Purvanchal Royal Atlantis Phase 1 development",
-    featured: false,
+    icon: FileText,
+    title: "Cost sheets & payment plans",
+    text: "Clear, dated pricing so you can compare before you decide.",
   },
   {
-    title: "Eldeco Echoes of Eden",
-    subtitle: "Sector 22D, Yamuna Expressway",
-    description: "Premium 3 BHK residences with central greens and clubhouse.",
-    tag: "Residential",
-    price: "₹10,999/sq.ft.",
-    image: "/images/properties/eldeco-yamuna.jpg",
-    href: "/property/eldeco/",
-    alt: "Eldeco Echoes of Eden residential development",
-    featured: false,
-  },
-  {
-    title: "Omaxe Centre Point",
-    subtitle: "Vibhuti Khand, Gomti Nagar",
-    description: "Retail, food court, hospitality and office spaces.",
-    tag: "Commercial",
-    price: "₹18,500 – ₹40,000/sq.ft.",
-    image: "/images/properties/omaxe.jpg",
-    href: "/property/omaxe/",
-    alt: "Omaxe Centre Point commercial tower",
-    featured: false,
-  },
-  {
-    title: "Sahu City Pearl",
-    subtitle: "Main Sultanpur Road, Lucknow",
-    description: "Thoughtfully planned 2 & 3 BHK apartments in Sahu City Phase 2.",
-    tag: "Residential · Ready",
-    price: "₹63 L onwards",
-    image: "/images/properties/sahu-pearl.webp",
-    href: "/property/sahu-pearl/",
-    alt: "Sahu City Pearl residential development",
-    featured: false,
+    icon: ShieldCheck,
+    title: "RERA & documentation",
+    text: "Help verifying registrations, agreements and paperwork.",
   },
 ];
 
 export default function PropertiesPage() {
-  const [featured, ...rest] = properties;
-
   return (
     <>
       <SiteHeader />
 
-      <main className="prop-list">
-        {/* ---- PAGE HEADER ---- */}
-        <div className="prop-list__header">
-          <div className="prop-list__header-inner">
-            <p className="prop-list__eyebrow">Curated portfolio</p>
-            <h1>Our Properties</h1>
-            <p className="prop-list__sub">
+      <main className="pl">
+        {/* ---- HERO ---- */}
+        <div className="pl-hero">
+          <Image
+            src="/images/properties/purvanchal/banner.jpg"
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="pl-hero__bg"
+          />
+          <div className="pl-hero__shade" aria-hidden="true" />
+
+          <div className="pl-hero__inner">
+            <nav className="pl-crumbs" aria-label="Breadcrumb">
+              <Link href="/">Home</Link>
+              <span aria-hidden="true">/</span>
+              <span aria-current="page">Properties</span>
+            </nav>
+
+            <p className="pl-eyebrow">Curated portfolio</p>
+            <h1>
+              Homes &amp; spaces, <em>chosen with care.</em>
+            </h1>
+            <p className="pl-hero__sub">
               A focused selection of residential and commercial opportunities
-              across Lucknow &amp; Noida — presented with clarity for buyers
-              who want to compare before they visit.
+              across Lucknow &amp; Noida, presented with clarity for buyers who
+              want to compare before they visit.
             </p>
+
+            <ul className="pl-stats">
+              <li>
+                <strong>{listings.length}</strong>
+                <span>Curated projects</span>
+              </li>
+              <li>
+                <strong>Lucknow &middot; Noida</strong>
+                <span>Primary markets</span>
+              </li>
+              <li>
+                <strong>UPRERAAGT14935</strong>
+                <span>RERA registered</span>
+              </li>
+            </ul>
           </div>
         </div>
 
-        {/* ---- BODY: cards + sidebar ---- */}
-        <div className="prop-list__body">
-          <div className="prop-list__cards">
-            {/* Featured card */}
-            <article className="prop-card prop-card--featured">
-              <Link href={featured.href} className="prop-card__img-wrap" aria-label={featured.title}>
-                <Image
-                  src={featured.image}
-                  alt={featured.alt}
-                  fill
-                  sizes="(max-width:768px) 100vw, 65vw"
-                  priority
-                  className="prop-card__img"
-                />
-                <div className="prop-card__overlay" />
-                <span className="prop-card__tag">{featured.tag}</span>
-              </Link>
-              <div className="prop-card__info">
-                <div className="prop-card__location">
-                  <MapPin size={13} strokeWidth={2} aria-hidden="true" />
-                  {featured.subtitle}
-                </div>
-                <h2 className="prop-card__title">
-                  <Link href={featured.href}>{featured.title}</Link>
-                </h2>
-                <p className="prop-card__desc">{featured.description}</p>
-                <div className="prop-card__footer">
-                  <span className="prop-card__price">{featured.price}</span>
-                  <Link href={featured.href} className="prop-card__cta">
-                    View Details
-                    <ArrowUpRight size={14} strokeWidth={2.2} aria-hidden="true" />
-                  </Link>
-                </div>
-              </div>
-            </article>
+        {/* ---- LISTINGS ---- */}
+        <div className="pl-body">
+          <PropertyExplorer listings={listings} />
+        </div>
 
-            {/* Grid cards */}
-            <div className="prop-card-grid">
-              {rest.map((p, i) => (
-                <article className="prop-card prop-card--grid" key={p.href}>
-                  <Link href={p.href} className="prop-card__img-wrap" aria-label={p.title}>
-                    <Image
-                      src={p.image}
-                      alt={p.alt}
-                      fill
-                      sizes="(max-width:600px) 100vw, (max-width:1100px) 50vw, 400px"
-                      priority={i < 2}
-                      className="prop-card__img"
-                    />
-                    <div className="prop-card__overlay" />
-                    <span className="prop-card__tag">{p.tag}</span>
-                  </Link>
-                  <div className="prop-card__info">
-                    <div className="prop-card__location">
-                      <MapPin size={12} strokeWidth={2} aria-hidden="true" />
-                      {p.subtitle}
+        {/* ---- VISIT / CONTACT ---- */}
+        <div className="pl-visit">
+          <div className="pl-visit__inner">
+            <div className="pl-visit__copy">
+              <p className="pl-eyebrow">Not sure where to begin?</p>
+              <h2>
+                Let us shortlist the right property <em>for you.</em>
+              </h2>
+              <p className="pl-visit__lead">
+                Tell us your budget, location and purpose. We&apos;ll recommend
+                projects that fit and take care of the rest.
+              </p>
+
+              <ul className="pl-support">
+                {SUPPORT.map(({ icon: Icon, title, text }) => (
+                  <li key={title}>
+                    <span className="pl-support__icon">
+                      <Icon size={18} strokeWidth={1.8} aria-hidden="true" />
+                    </span>
+                    <div>
+                      <strong>{title}</strong>
+                      <p>{text}</p>
                     </div>
-                    <h2 className="prop-card__title">
-                      <Link href={p.href}>{p.title}</Link>
-                    </h2>
-                    <p className="prop-card__desc">{p.description}</p>
-                    <div className="prop-card__footer">
-                      <span className="prop-card__price">{p.price}</span>
-                      <Link href={p.href} className="prop-card__cta">
-                        View
-                        <ArrowUpRight size={13} strokeWidth={2.2} aria-hidden="true" />
-                      </Link>
-                    </div>
-                  </div>
-                </article>
-              ))}
+                  </li>
+                ))}
+              </ul>
+
+              <a className="pl-visit__call" href="tel:+919335167888">
+                <Phone size={16} strokeWidth={1.9} aria-hidden="true" />
+                Call +91 93351 67888
+              </a>
             </div>
-          </div>
 
-          {/* Sidebar with booking form */}
-          <aside className="prop-list__sidebar" aria-labelledby="booking-title">
             <BookPropertyVisitForm />
-          </aside>
+          </div>
         </div>
       </main>
-
     </>
   );
 }

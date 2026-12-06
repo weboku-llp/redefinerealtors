@@ -1,0 +1,135 @@
+/* ---- BOOK A PROPERTY VISIT FORM ---- */
+
+.bvf {
+  display: grid;
+  gap: 16px;
+  padding: clamp(24px, 3.5vw, 38px);
+  border-radius: 6px;
+  background: #f7f3ec;
+  color: #1d241f;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.32);
+}
+
+.bvf__head span {
+  color: #8a6a3d;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.bvf__head h2 {
+  margin: 10px 0 6px;
+  color: #1d241f;
+  font-family: var(--font-display, Georgia, "Times New Roman", serif);
+  font-size: clamp(26px, 3vw, 34px);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+}
+
+.bvf__head p {
+  margin: 0;
+  color: #6a6f66;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.bvf__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.bvf__field {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+}
+
+.bvf__field > span {
+  color: #4c5a50;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.bvf__field em {
+  margin-left: 4px;
+  color: #9a9a8e;
+  font-size: 10px;
+  font-style: normal;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: none;
+}
+
+.bvf__field input,
+.bvf__field select {
+  width: 100%;
+  min-width: 0;
+  min-height: 50px;
+  padding: 0 14px;
+  border: 1px solid #ddd3c0;
+  border-radius: 8px;
+  outline: none;
+  background: #fff;
+  color: #1d241f;
+  font: inherit;
+  font-size: 16px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.bvf__field input::placeholder {
+  color: #a8a89c;
+}
+
+.bvf__field input:focus,
+.bvf__field select:focus {
+  border-color: #b28d5e;
+  box-shadow: 0 0 0 3px rgba(178, 141, 94, 0.18);
+}
+
+.bvf__submit {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 54px;
+  margin-top: 4px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 8px;
+  background: #1f3228;
+  color: #f7f3ec;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.bvf__submit svg {
+  color: #d9bd88;
+}
+
+.bvf__submit:hover {
+  background: #2c4636;
+  transform: translateY(-1px);
+}
+
+.bvf__note {
+  margin: 0;
+  color: #8b8b80;
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+@media (max-width: 480px) {
+  .bvf__row {
+    grid-template-columns: 1fr;
+  }
+}
