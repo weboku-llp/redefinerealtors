@@ -9520,14 +9520,6 @@ body.rr-preloader-active {
   color: #314b3b;
 }
 
-.rr-header.is-scrolled .rr-header__property-grid strong {
-  color: #f5f0e5;
-}
-
-.rr-header.is-scrolled .rr-header__property-grid span:last-child {
-  color: rgba(245, 240, 229, 0.68);
-}
-
 .rr-header.is-scrolled .rr-header__nav-item:hover,
 .rr-header.is-scrolled .rr-header__nav-item.is-current,
 .rr-header.is-scrolled .rr-header__mega-btn[aria-expanded="true"] {
@@ -9685,6 +9677,14 @@ body.rr-preloader-active {
 
   .rr-header.is-scrolled .rr-header__mega {
     background: #203329;
+  }
+
+  .rr-header.is-scrolled .rr-header__property-grid strong {
+    color: #f5f0e5;
+  }
+
+  .rr-header.is-scrolled .rr-header__property-grid span:last-child {
+    color: rgba(245, 240, 229, 0.68);
   }
 
   .rr-header.is-scrolled .rr-header__mega-copy h2,
