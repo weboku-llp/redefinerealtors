@@ -7,15 +7,9 @@ export default function ScrollToTop() {
   const pathname = usePathname();
 
   useEffect(() => {
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-
-    window.scrollTo({
-      top: 0,
-      left: 0,
-      behavior: prefersReducedMotion ? "auto" : "smooth",
-    });
+    // Instant: the preloader covers the switch, and a smooth glide from the
+    // previous page's scroll position looks like a jump.
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   }, [pathname]);
 
   return null;
