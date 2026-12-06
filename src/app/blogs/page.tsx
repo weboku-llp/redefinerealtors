@@ -45,7 +45,7 @@ export default function BlogsPage() {
                 className="bl-img"
               />
             </span>
-            <span className="bl-feature__body">
+            <div className="bl-feature__body">
               <span className="bl-tag">{featured.category}</span>
               <h2>{featured.title}</h2>
               <p>{featured.excerpt}</p>
@@ -60,7 +60,7 @@ export default function BlogsPage() {
               <span className="bl-more">
                 Read article <ArrowRight size={15} aria-hidden="true" />
               </span>
-            </span>
+            </div>
           </Link>
 
           {/* Latest */}
@@ -88,7 +88,7 @@ export default function BlogsPage() {
                     <ArrowUpRight size={18} />
                   </span>
                 </span>
-                <span className="bl-card__body">
+                <div className="bl-card__body">
                   <span className="bl-tag">{post.category}</span>
                   <h3>{post.title}</h3>
                   <p>{post.excerpt}</p>
@@ -100,7 +100,7 @@ export default function BlogsPage() {
                       <Clock size={13} aria-hidden="true" /> {post.readTime}
                     </span>
                   </span>
-                </span>
+                </div>
               </Link>
             ))}
           </div>
