@@ -382,14 +382,41 @@
 .bl-ph {
   position: relative;
   overflow: hidden;
-  padding: clamp(36px, 5vw, 64px) 0 clamp(120px, 13vw, 168px);
-  background:
-    radial-gradient(900px 420px at 88% -20%, rgba(196, 163, 109, 0.24), transparent 60%),
-    linear-gradient(135deg, #131f17 0%, #1f3228 100%);
+  padding: clamp(40px, 6vw, 76px) 0 clamp(56px, 7vw, 92px);
+  background: #131f17;
   color: #f0ebe0;
 }
 
+/* Article banner as a full-bleed background. The source banners are small
+   social cards, so the veil + slight blur keeps them soft instead of pixelated. */
+.bl-ph__bg {
+  object-fit: cover;
+  object-position: 78% 50%;
+  filter: blur(1.5px) saturate(1.05);
+  transform: scale(1.04);
+}
+
+/* On wide screens push the left of the banner (which has its own baked-in
+   headline) out of view so only the photo sits behind the real title */
+@media (min-width: 641px) {
+  .bl-ph__bg {
+    object-position: 100% 50%;
+    transform: scale(1.5);
+    transform-origin: 100% 50%;
+  }
+}
+
+.bl-ph__veil {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(10, 18, 13, 0.95) 0%, rgba(10, 18, 13, 0.84) 45%, rgba(10, 18, 13, 0.5) 100%),
+    linear-gradient(180deg, rgba(10, 18, 13, 0.35) 0%, rgba(10, 18, 13, 0.7) 100%);
+}
+
 .bl-ph__inner {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -499,27 +526,12 @@
   grid-template-columns: minmax(0, 1fr) 320px;
   gap: clamp(32px, 5vw, 64px);
   align-items: start;
-  margin-top: clamp(-96px, -7vw, -56px);
-  padding-bottom: clamp(36px, 6vw, 72px);
+  padding-block: clamp(36px, 5vw, 64px) clamp(36px, 6vw, 72px);
 }
 
 .bl-main {
   min-width: 0;
   max-width: 780px;
-}
-
-.bl-cover {
-  margin: 0 0 clamp(28px, 4vw, 44px);
-  overflow: hidden;
-  border-radius: 6px;
-  background: #1a2a1e;
-  box-shadow: 0 28px 70px rgba(19, 31, 23, 0.28);
-}
-
-.bl-cover__img {
-  display: block;
-  width: 100%;
-  height: auto;
 }
 
 /* ---------- Article body ---------- */
@@ -928,10 +940,6 @@
 
 /* ---------- Article responsive ---------- */
 @media (max-width: 1000px) {
-  .bl-layout {
-    margin-top: -56px;
-  }
-
   .bl-main {
     max-width: none;
   }
@@ -950,6 +958,10 @@
 }
 
 @media (max-width: 640px) {
+  .bl-ph__veil {
+    background: linear-gradient(180deg, rgba(10, 18, 13, 0.8) 0%, rgba(10, 18, 13, 0.9) 100%);
+  }
+
   .bl-article {
     font-size: 16.5px;
     line-height: 1.8;

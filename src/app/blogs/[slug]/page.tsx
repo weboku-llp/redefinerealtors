@@ -66,6 +66,17 @@ export default async function BlogPostPage({ params }: PageProps) {
       <main className="bl bl-post">
         {/* ---- Article header ---- */}
         <header className="bl-ph">
+          <Image
+            src={post.image}
+            alt=""
+            fill
+            priority
+            quality={85}
+            sizes="100vw"
+            className="bl-ph__bg"
+          />
+          <div className="bl-ph__veil" aria-hidden="true" />
+
           <div className="bl-wrap bl-ph__inner">
             <nav className="bl-crumbs" aria-label="Breadcrumb">
               <Link href="/">Home</Link>
@@ -109,18 +120,6 @@ export default async function BlogPostPage({ params }: PageProps) {
         {/* ---- Article + sidebar ---- */}
         <div className="bl-wrap bl-layout">
           <div className="bl-main">
-            <figure className="bl-cover">
-              <Image
-                src={post.image}
-                alt={post.alt}
-                width={768}
-                height={431}
-                priority
-                sizes="(max-width: 1000px) 100vw, 760px"
-                className="bl-cover__img"
-              />
-            </figure>
-
             <ArticleToc items={toc} className="bl-toc--inline" />
 
             <article className="bl-article">
