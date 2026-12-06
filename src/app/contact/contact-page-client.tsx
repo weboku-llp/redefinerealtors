@@ -15,6 +15,7 @@ import {
 import SiteHeader from "@/components/site-header";
 import Reveal from "@/components/reveal";
 import ContactForm from "./contact-form";
+import AutoScroll from "./auto-scroll";
 import "./contact.css";
 
 const ADDRESS = "D-6/860, Sector 6, Gomti Nagar Extension, Lucknow, Uttar Pradesh 226010";
@@ -111,7 +112,8 @@ export default function ContactPageClient() {
         </div>
 
         {/* ---- CHANNELS + FORM ---- */}
-        <div className="ct-band">
+        <div className="ct-band" id="ct-start">
+          <AutoScroll targetId="ct-start" />
           <Reveal className="ct-grid">
             <div className="ct-side">
               <div className="ct-heading">
