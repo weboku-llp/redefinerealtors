@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import SiteHeader from "@/components/site-header";
 import PropertyExplorer from "@/components/property-explorer";
+import Reveal from "@/components/reveal";
 import BookPropertyVisitForm from "@/components/book-property-visit-form";
 import { listings } from "@/data/listings";
 import "./properties.css";
@@ -148,7 +149,7 @@ export default function PropertiesPage() {
 
         {/* ---- COMPARE AT A GLANCE ---- */}
         <div className="pl-band pl-band--white">
-          <div className="pl-band__inner">
+          <Reveal className="pl-band__inner">
             <div className="pl-heading">
               <p className="pl-eyebrow pl-eyebrow--dark">Compare at a glance</p>
               <h2>
@@ -201,12 +202,12 @@ export default function PropertiesPage() {
                 </tbody>
               </table>
             </div>
-          </div>
+          </Reveal>
         </div>
 
         {/* ---- HOW WE HELP ---- */}
         <div className="pl-band">
-          <div className="pl-band__inner">
+          <Reveal className="pl-band__inner">
             <div className="pl-heading">
               <p className="pl-eyebrow pl-eyebrow--dark">How we help</p>
               <h2>
@@ -230,12 +231,12 @@ export default function PropertiesPage() {
                 </li>
               ))}
             </ol>
-          </div>
+          </Reveal>
         </div>
 
         {/* ---- FAQ ---- */}
         <div className="pl-band pl-band--white">
-          <div className="pl-band__inner pl-faq">
+          <Reveal className="pl-band__inner pl-faq">
             <div className="pl-heading pl-faq__intro">
               <p className="pl-eyebrow pl-eyebrow--dark">Good to know</p>
               <h2>
@@ -259,12 +260,12 @@ export default function PropertiesPage() {
                 </details>
               ))}
             </div>
-          </div>
+          </Reveal>
         </div>
 
         {/* ---- VISIT / CONTACT ---- */}
         <div className="pl-visit">
-          <div className="pl-visit__inner">
+          <Reveal className="pl-visit__inner">
             <div className="pl-visit__copy">
               <p className="pl-eyebrow">Not sure where to begin?</p>
               <h2>
@@ -296,7 +297,7 @@ export default function PropertiesPage() {
             </div>
 
             <BookPropertyVisitForm />
-          </div>
+          </Reveal>
         </div>
       </main>
     </>

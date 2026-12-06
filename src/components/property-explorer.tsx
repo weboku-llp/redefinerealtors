@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, type CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Building2, MapPin, Store } from "lucide-react";
@@ -16,6 +16,8 @@ const FILTERS: { id: Filter; label: string }[] = [
 
 export default function PropertyExplorer({ listings }: { listings: Listing[] }) {
   const [filter, setFilter] = useState<Filter>("all");
+  // First paint waits for the hero intro; later filter changes animate at once
+  const [interacted, setInteracted] = useState(false);
 
   const counts = useMemo(
     () => ({
@@ -41,7 +43,10 @@ export default function PropertyExplorer({ listings }: { listings: Listing[] }) 
             role="tab"
             aria-selected={filter === item.id}
             className={`pl-filter${filter === item.id ? " is-active" : ""}`}
-            onClick={() => setFilter(item.id)}
+            onClick={() => {
+              setInteracted(true);
+              setFilter(item.id);
+            }}
           >
             {item.label}
             <span className="pl-filter__count">{counts[item.id]}</span>
@@ -49,7 +54,10 @@ export default function PropertyExplorer({ listings }: { listings: Listing[] }) 
         ))}
       </div>
 
-      <div className="pl-grid">
+      <div
+        key={filter}
+        className={`pl-grid${interacted ? " is-switched" : ""}`}
+      >
         {visible.map((p, index) => {
           const isFeature = filter === "all" && index === 0;
           const Icon = p.kind === "commercial" ? Store : Building2;
@@ -58,6 +66,7 @@ export default function PropertyExplorer({ listings }: { listings: Listing[] }) 
             <article
               key={p.href}
               className={`pl-card${isFeature ? " pl-card--feature" : ""}`}
+              style={{ "--i": index } as CSSProperties}
             >
               <div className="pl-card__media">
                 <Image

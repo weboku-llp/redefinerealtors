@@ -874,10 +874,140 @@
   }
 }
 
+/* ---- ON-LOAD ANIMATION ----
+   The site preloader holds the screen for about a second, so the intro starts
+   just as it fades out. "backwards" fill keeps hover transforms working. */
+@keyframes pl-rise {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pl-zoom {
+  from { transform: scale(1.14); }
+  to { transform: scale(1); }
+}
+
+@keyframes pl-shade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes pl-slide {
+  from { opacity: 0; transform: translateX(-18px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes pl-pop {
+  from { opacity: 0; transform: translateY(14px) scale(0.94); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.pl-hero__bg {
+  animation: pl-zoom 3.2s cubic-bezier(0.22, 1, 0.36, 1) 0.6s backwards;
+}
+
+.pl-hero__shade {
+  animation: pl-shade 1.2s ease 0.6s backwards;
+}
+
+.pl-hero__inner > * {
+  animation: pl-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.pl-hero__inner > :nth-child(1) { animation-name: pl-slide; animation-delay: 0.95s; }
+.pl-hero__inner > :nth-child(2) { animation-delay: 1.05s; }
+.pl-hero__inner > :nth-child(3) { animation-delay: 1.17s; }
+.pl-hero__inner > :nth-child(4) { animation-delay: 1.32s; }
+.pl-hero__inner > :nth-child(5) { animation-delay: 1.47s; }
+
+.pl-stats li {
+  animation: pl-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.pl-stats li:nth-child(1) { animation-delay: 1.55s; }
+.pl-stats li:nth-child(2) { animation-delay: 1.68s; }
+.pl-stats li:nth-child(3) { animation-delay: 1.81s; }
+
+.pl-filter {
+  animation: pl-pop 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.pl-filters .pl-filter:nth-child(1) { animation-delay: 1.5s; }
+.pl-filters .pl-filter:nth-child(2) { animation-delay: 1.6s; }
+.pl-filters .pl-filter:nth-child(3) { animation-delay: 1.7s; }
+
+.pl-card {
+  animation: pl-rise 0.85s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: calc(1.65s + var(--i, 0) * 0.13s);
+}
+
+/* After the first filter click there is no preloader to wait for */
+.pl-grid.is-switched .pl-card {
+  animation-duration: 0.6s;
+  animation-delay: calc(var(--i, 0) * 0.08s);
+}
+
+/* ---- SCROLL REVEAL (below the fold) ---- */
+.pl-rv--hide > * {
+  opacity: 0;
+  transform: translateY(32px);
+}
+
+.pl-rv--in > * {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pl-rv--in > :nth-child(2) { transition-delay: 0.14s; }
+.pl-rv--in > :nth-child(3) { transition-delay: 0.28s; }
+
+.pl-rv--hide .pl-step,
+.pl-rv--hide .pl-faq__item,
+.pl-rv--hide .pl-support li {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+.pl-rv--in .pl-step,
+.pl-rv--in .pl-faq__item,
+.pl-rv--in .pl-support li {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pl-rv--in .pl-step:nth-child(1), .pl-rv--in .pl-faq__item:nth-child(1), .pl-rv--in .pl-support li:nth-child(1) { transition-delay: 0.25s; }
+.pl-rv--in .pl-step:nth-child(2), .pl-rv--in .pl-faq__item:nth-child(2), .pl-rv--in .pl-support li:nth-child(2) { transition-delay: 0.37s; }
+.pl-rv--in .pl-step:nth-child(3), .pl-rv--in .pl-faq__item:nth-child(3), .pl-rv--in .pl-support li:nth-child(3) { transition-delay: 0.49s; }
+.pl-rv--in .pl-step:nth-child(4), .pl-rv--in .pl-faq__item:nth-child(4) { transition-delay: 0.61s; }
+.pl-rv--in .pl-faq__item:nth-child(5) { transition-delay: 0.73s; }
+
 @media (prefers-reduced-motion: reduce) {
   .pl-card,
   .pl-card__img,
   .pl-card__go {
     transition: none !important;
+  }
+
+  .pl-hero__bg,
+  .pl-hero__shade,
+  .pl-hero__inner > *,
+  .pl-stats li,
+  .pl-filter,
+  .pl-card {
+    animation: none !important;
+  }
+
+  .pl-rv--hide > *,
+  .pl-rv--hide .pl-step,
+  .pl-rv--hide .pl-faq__item,
+  .pl-rv--hide .pl-support li {
+    opacity: 1;
+    transform: none;
   }
 }
