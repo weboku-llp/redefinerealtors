@@ -9737,8 +9737,146 @@ body.rr-preloader-active {
   }
 }
 
+/* "Back to menu" button inside mega panels - mobile only */
+.rr-header__mega-back {
+  display: none;
+}
+
+/* ---- MOBILE MENU: scrollable nav + scrollable Services/Properties sheets ---- */
+@media (max-width: 900px) {
+  /* Main menu list scrolls if taller than the screen */
+  .rr-header__nav {
+    max-height: calc(100vh - 112px);
+    max-height: calc(100dvh - 112px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .rr-header.is-scrolled .rr-header__nav {
+    max-height: calc(100vh - 78px);
+    max-height: calc(100dvh - 78px);
+  }
+
+  /* Services / Properties: full-width sheet under the header, scrolls inside */
+  .rr-header__mega {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: block;
+    grid-template-rows: none;
+    max-height: 0;
+    overflow: hidden;
+    transform: none;
+    background: #fff;
+    transition:
+      max-height 300ms ease,
+      opacity 200ms ease,
+      visibility 200ms ease;
+  }
+
+  .rr-header__mega.is-open {
+    max-height: calc(100vh - 112px);
+    max-height: calc(100dvh - 112px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    border-top: 1px solid rgba(36, 56, 45, 0.08);
+  }
+
+  .rr-header.is-scrolled .rr-header__mega.is-open {
+    max-height: calc(100vh - 78px);
+    max-height: calc(100dvh - 78px);
+  }
+
+  .rr-header__mega-clip {
+    overflow: visible;
+  }
+
+  /* While a sheet is open, show it instead of the main list */
+  .rr-header.is-services-open .rr-header__nav,
+  .rr-header.is-properties-open .rr-header__nav {
+    display: none;
+  }
+
+  /* Stop the page behind from scrolling while the menu is open */
+  body:has(.rr-header.is-menu-open),
+  body:has(.rr-header.is-services-open),
+  body:has(.rr-header.is-properties-open) {
+    overflow: hidden;
+  }
+
+  .rr-header__mega-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0 0 12px;
+    padding: 8px 12px 8px 8px;
+    border: 1px solid rgba(36, 56, 45, 0.18);
+    background: transparent;
+    color: #314b3b;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .rr-header.is-scrolled .rr-header__mega-back {
+    border-color: rgba(211, 183, 126, 0.4);
+    color: #d3b77e;
+  }
+
+  /* Services row: link + chevron side by side (was overflowing) */
+  .rr-header__mega-wrap {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 0;
+    gap: 0;
+  }
+
+  .rr-header__mega-wrap .rr-header__mega-link {
+    flex: 1;
+    min-height: 48px;
+    gap: 10px;
+  }
+
+  .rr-header__mega-wrap .rr-header__mega-btn--chevron {
+    flex: 0 0 48px;
+    justify-content: center;
+    width: 48px;
+    min-height: 48px;
+    padding: 0;
+    border-bottom: 0;
+  }
+
+  .rr-header__mega-wrap .rr-header__chevron {
+    margin-left: 0;
+  }
+
+  .rr-header__mega-list a {
+    padding: 14px;
+  }
+}
+
 @media (max-width: 640px) {
+  /* Properties: two compact cards per row instead of one huge card */
   .rr-header__property-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .rr-header__property-grid strong {
+    font-size: 14px;
+  }
+
+  .rr-header__property-grid span:last-child {
+    font-size: 11px;
+  }
+
+  .rr-header__mega-list {
     grid-template-columns: 1fr;
   }
 }

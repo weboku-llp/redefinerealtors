@@ -9,6 +9,7 @@ import {
   BriefcaseBusiness,
   Building2,
   ChevronDown,
+  ChevronLeft,
   Home,
   Landmark,
   LineChart,
@@ -239,7 +240,7 @@ export default function SiteHeader() {
         setActive(true);
       }}
       onMouseLeave={() => {
-        setMega(null);
+        closeMegaOnDesktop();
         if (!open) revealHeader();
       }}
     >
@@ -424,11 +425,20 @@ export default function SiteHeader() {
         className={`rr-header__mega${mega === "services" ? " is-open" : ""}`}
         aria-hidden={mega !== "services"}
         onMouseEnter={() => openMega("services")}
-        onMouseLeave={() => setMega(null)}
+        onMouseLeave={closeMegaOnDesktop}
       >
         <div className="rr-header__mega-clip">
           <div className="rr-header__mega-inner">
             <div className="rr-header__mega-copy">
+              <button
+                type="button"
+                className="rr-header__mega-back"
+                onClick={() => setMega(null)}
+                tabIndex={mega === "services" ? 0 : -1}
+              >
+                <ChevronLeft size={14} strokeWidth={2.2} aria-hidden="true" />
+                Menu
+              </button>
               <p>Services</p>
               <h2>Clear guidance for every property path</h2>
               <Link
@@ -471,11 +481,20 @@ export default function SiteHeader() {
         }`}
         aria-hidden={mega !== "properties"}
         onMouseEnter={() => openMega("properties")}
-        onMouseLeave={() => setMega(null)}
+        onMouseLeave={closeMegaOnDesktop}
       >
         <div className="rr-header__mega-clip">
           <div className="rr-header__mega-inner">
             <div className="rr-header__mega-copy">
+              <button
+                type="button"
+                className="rr-header__mega-back"
+                onClick={() => setMega(null)}
+                tabIndex={mega === "properties" ? 0 : -1}
+              >
+                <ChevronLeft size={14} strokeWidth={2.2} aria-hidden="true" />
+                Menu
+              </button>
               <p>Properties</p>
               <h2>Curated homes and commercial spaces</h2>
               <Link
