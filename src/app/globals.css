@@ -9707,6 +9707,50 @@ body.rr-preloader-active {
   }
 }
 
+/* Compact desktop header: keeps nav + CTA inside the bar (no sideways page scroll) */
+@media (min-width: 901px) and (max-width: 1240px) {
+  .rr-header__bar {
+    gap: 14px;
+  }
+
+  .rr-header__brand {
+    padding-right: 14px;
+  }
+
+  .rr-header .rr-header__brand-logos,
+  .rr-header .rr-header__brand-logo,
+  .rr-header.is-scrolled .rr-header__brand-logos,
+  .rr-header.is-scrolled .rr-header__brand-logo {
+    height: 58px;
+  }
+
+  .rr-header__nav {
+    min-width: 0;
+    gap: 10px;
+  }
+
+  .rr-header__nav-item {
+    gap: 5px;
+    padding: 0 8px;
+    letter-spacing: 0.04em;
+  }
+
+  .rr-header__nav-item::after {
+    left: 8px;
+    right: 8px;
+  }
+
+  .rr-header__nav-icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  .rr-header__cta {
+    padding: 0 14px;
+    letter-spacing: 0.08em;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .rr-header,
   .rr-header__brand-logo,
