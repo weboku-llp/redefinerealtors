@@ -35,7 +35,7 @@
 
 .rr-footer__logo-img {
   width: auto;
-  height: 78px;
+  height: 104px;
   object-fit: contain;
 }
 
@@ -167,7 +167,7 @@
   }
 
   .rr-footer__logo-img {
-    height: 68px;
+    height: 88px;
   }
 }
 

@@ -262,16 +262,16 @@ export default function SiteHeader() {
               className="rr-header__brand-logo rr-header__brand-logo--default"
               src="/images/branding/redefine-wordmark.png"
               alt="Redefine Realtors"
-              width={150}
-              height={64}
+              width={300}
+              height={128}
               priority
             />
             <Image
               className="rr-header__brand-logo rr-header__brand-logo--scrolled"
               src="/images/branding/redefine-logo-white.svg"
               alt=""
-              width={58}
-              height={64}
+              width={116}
+              height={128}
               aria-hidden="true"
               priority
             />
