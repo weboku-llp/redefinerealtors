@@ -123,7 +123,7 @@ export default function LeadEnquiryPopup() {
               </li>
               <li>
                 <Building2 size={16} strokeWidth={1.8} aria-hidden="true" />
-                <span>30+ years of combined experience</span>
+                <span>20+ years in corporate and real estate</span>
               </li>
               <li>
                 <MapPin size={16} strokeWidth={1.8} aria-hidden="true" />

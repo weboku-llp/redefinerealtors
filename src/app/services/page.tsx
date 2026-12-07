@@ -23,7 +23,7 @@ const serviceIcons = [Home, Building2, Handshake, LineChart];
 const trust = [
   { label: "RERA Registered", value: "UPRERAAGT14935" },
   { label: "GST Compliant", value: "09AJUPG9618D2ZR" },
-  { label: "Experience", value: "30+ Years Combined" },
+  { label: "Experience", value: "20+ Years, Corporate & Real Estate" },
   { label: "Portfolio Range", value: "₹40L – ₹2.5 Cr" },
 ];
 

@@ -178,7 +178,7 @@ export default async function BlogPostPage({ params }: PageProps) {
               <div>
                 <p className="bl-author__name">Written by the Redefine Realtors team</p>
                 <p className="bl-author__bio">
-                  Real estate consultants with 30+ years of combined experience
+                  Real estate consultants with 20+ years of experience in corporate (banking and telecom) and real estate
                   across Lucknow and Noida, helping buyers, sellers and
                   investors make clearer property decisions.
                 </p>

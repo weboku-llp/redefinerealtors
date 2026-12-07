@@ -144,7 +144,8 @@ export default function HomeHero() {
         {/* Sub */}
         <p className="hh__sub">
           Helping homebuyers, sellers &amp; investors find the right property —
-          with 30+ years of combined experience across Lucknow &amp;&nbsp;Noida.
+          with 20+ years of experience in corporate (banking &amp; telecom) and
+          real estate across Lucknow &amp;&nbsp;Noida.
         </p>
 
         {/* Tagline */}
@@ -169,7 +170,7 @@ export default function HomeHero() {
       <div className="hh__bar">
         {/* Stats */}
         <ul className="hh__stats">
-          <li><strong>30+</strong><span>Years experience</span></li>
+          <li><strong>20+</strong><span>Years experience</span></li>
           <li><strong>₹40L–₹2.5Cr</strong><span>Portfolio range</span></li>
           <li><strong>RERA</strong><span>Registered</span></li>
           <li><strong>Lucknow · Noida</strong><span>Primary markets</span></li>

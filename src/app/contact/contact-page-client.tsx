@@ -105,7 +105,7 @@ export default function ContactPageClient() {
               </span>
               <span>
                 <CalendarCheck size={15} strokeWidth={1.9} aria-hidden="true" />
-                30+ years combined experience
+                20+ years in corporate and real estate
               </span>
             </div>
           </div>

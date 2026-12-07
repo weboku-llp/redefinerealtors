@@ -182,8 +182,8 @@ export default function AboutUsPage() {
                   <span>UP RERA registered</span>
                 </li>
                 <li>
-                  <strong>30+</strong>
-                  <span>Years combined experience</span>
+                  <strong>20+</strong>
+                  <span>Years in corporate &amp; real estate</span>
                 </li>
                 <li>
                   <strong>₹40L–₹2.5Cr</strong>

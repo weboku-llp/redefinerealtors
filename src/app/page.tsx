@@ -132,8 +132,8 @@ const whyPoints = [
   },
   {
     number: "06",
-    title: "30+ years combined experience",
-    text: "Practical judgement on requirements, market considerations and informed decisions.",
+    title: "20+ years in corporate and real estate",
+    text: "Practical judgement built across banking, telecom and real estate — on requirements, market considerations and informed decisions.",
     meta: "Seasoned advisory",
   },
 ];
@@ -415,8 +415,8 @@ export default function Home() {
                 aria-label="Premium residential architecture"
               />
               <div className="home-about__card">
-                <strong>30+</strong>
-                <span>Years of combined real estate experience</span>
+                <strong>20+</strong>
+                <span>Years of experience in corporate (banking &amp; telecom) and real estate</span>
               </div>
             </div>
 
@@ -802,8 +802,8 @@ export default function Home() {
               data-reveal-delay="160"
             >
               <div>
-                <strong>30+</strong>
-                <span>Years combined experience</span>
+                <strong>20+</strong>
+                <span>Years in corporate &amp; real estate</span>
                 <p>Lucknow, Noida &amp; Eastern UP</p>
               </div>
               <div>
