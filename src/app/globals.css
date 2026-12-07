@@ -10401,7 +10401,7 @@ body.rr-preloader-active {
   }
 
   .svc-trust__inner {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .svc-trust__item:nth-child(2) { border-right: 0; }
@@ -10450,8 +10450,29 @@ body.rr-preloader-active {
 
   .svc-related__grid { grid-template-columns: 1fr; }
 
-  .svc-trust__inner { grid-template-columns: 1fr 1fr; }
+  .svc-trust__inner { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  .svc-trust__item { padding: 14px 14px; min-width: 0; }
+  .svc-trust__item strong {
+    font-size: 0.95rem;
+    overflow-wrap: anywhere;
+  }
+  .svc-trust__item span { font-size: 0.66rem; }
+
+  .svc-cta__inner { grid-template-columns: minmax(0, 1fr); }
+  .svc-cta__actions { flex-direction: column; align-items: stretch; }
+  .svc-cta__actions .svc-btn {
+    width: 100%;
+    justify-content: center;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .svc-hero__actions .svc-btn { flex: 1 1 auto; justify-content: center; }
 }
+
+/* never let a stray element create a sideways scrollbar */
+html, body { overflow-x: clip; }
 
 /* ============================================================
    PROPERTY DETAIL PAGE  (.pd)
@@ -12086,6 +12107,8 @@ body.rr-preloader-active {
 
   .pt { width: calc(100% - 32px); }
   .pt__btn { min-width: 100px; font-size: 12px; }
-  .pt-facts { grid-template-columns: 1fr; }
-  .pt-panel { padding: 20px; }
+  .pt-facts { grid-template-columns: minmax(0, 1fr); }
+  .pt-facts > div { min-width: 0; padding: 12px 14px; }
+  .pt-facts dd { overflow-wrap: anywhere; }
+  .pt-panel { padding: 20px; min-width: 0; }
 }
