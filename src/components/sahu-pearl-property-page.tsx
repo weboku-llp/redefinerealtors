@@ -10,6 +10,7 @@ import {
   ArrowUpRight,
   Check,
   ChevronDown,
+  Download,
   MapPin,
   Phone,
   ShieldCheck,
@@ -71,7 +72,7 @@ const configurations = [
     carpet: "660.37 sq. ft.",
     balcony: "98.16 sq. ft.",
     reference: "1,175 sq. ft.",
-    price: "₹63,18,750",
+    price: "₹66,12,500",
     description:
       "A thoughtfully planned two-bedroom home with two toilets, living and dining space, kitchen and balcony areas.",
   },
@@ -80,7 +81,7 @@ const configurations = [
     carpet: "867.04 sq. ft.",
     balcony: "108.72 sq. ft.",
     reference: "1,489 sq. ft.",
-    price: "₹79,67,250",
+    price: "₹83,39,500",
     description:
       "A three-bedroom configuration designed for families looking for additional room and comfortable everyday living.",
   },
@@ -89,7 +90,7 @@ const configurations = [
     carpet: "980.49 sq. ft.",
     balcony: "105.81 sq. ft.",
     reference: "1,638 sq. ft.",
-    price: "₹87,49,500",
+    price: "₹91,59,000",
     description:
       "A larger three-bedroom configuration with three toilets and a dedicated store for additional household convenience.",
   },
@@ -128,12 +129,46 @@ const connectivity = [
   ["Hazratganj", "20 minutes"],
 ];
 
-const paymentStages = [
-  ["At the time of booking", "10% of BSP"],
-  ["45th day", "5% of BSP"],
-  ["Subsequent stages", "Construction-linked instalments"],
-  ["Offer of possession", "Final 5% of BSP and applicable charges"],
+// [stage, % of BSP, other charges due]
+const paymentStages: [string, string, string][] = [
+  ["At the time of booking along with application", "10%", ""],
+  ["On 45th day of booking", "5%", ""],
+  ["On start of excavation work", "5%", ""],
+  ["On start of piling work", "10%", ""],
+  ["On start of concreting for raft after piling work", "5%", ""],
+  ["On completion of basement roof slab", "5%", ""],
+  ["On completion of stilt floor / ground floor roof slab", "5%", ""],
+  ["On casting of 3rd floor roof slab", "5%", "+ EDC"],
+  ["On casting of 7th floor slab", "5%", "+ 50% of PLC"],
+  ["On casting of 11th floor roof slab", "5%", ""],
+  ["On casting of 14th floor roof slab", "5%", "+ FFEC"],
+  ["On casting of 17th floor roof slab", "5%", "+ Club membership fee"],
+  ["On casting of 20th floor roof slab", "5%", "+ 50% of PLC"],
+  ["On casting of top floor slab", "5%", "+ EEC"],
+  ["On completion of internal plaster work", "2.5%", "+ Power back-up charges"],
+  ["On completion of flooring work", "2.5%", ""],
+  ["On completion of door & window fixing work", "2.5%", ""],
+  ["On installation of lifts", "2.5%", ""],
+  ["On completion of internal painting work (excluding final coat of paint)", "2.5%", ""],
+  ["On completion of substation work, services, etc.", "2.5%", ""],
+  ["On offer of possession", "5%", "+ IFMS + meter + AMC + registry (others, if any)"],
 ];
+
+const floorPlc = [
+  ["1st – 3rd floor", "2.5%"],
+  ["4th – 10th floor", "3.5%"],
+  ["11th – 15th floor", "3.0%"],
+  ["16th – 20th floor", "1.0%"],
+];
+
+const poolParkPlc = [
+  ["1st – 5th floor", "2.5%"],
+  ["6th – 10th floor", "2.0%"],
+  ["11th – 15th floor", "1.5%"],
+  ["16th – 20th floor", "1.0%"],
+];
+
+const PAYMENT_PLAN_PDF = "/assets/sahu-city-pearl-price-list-payment-plan.pdf";
 
 const additionalCharges = [
   ["2 BHK", "₹3,63,000", "₹50,000"],
@@ -543,7 +578,7 @@ export default function SahuPearlPropertyPage({
             </div>
             <p className="max-w-md text-sm leading-7 text-[#796f63]">
               Compare the available configurations, area details and basic
-              sale prices from the captured price list effective 1 July 2026.
+              sale prices from the captured price list effective 15 September 2026.
             </p>
           </div>
 
@@ -606,7 +641,7 @@ export default function SahuPearlPropertyPage({
                   {selectedHome.price}
                 </p>
                 <p className="mt-2 text-xs text-[#95897c]">
-                  As per price list applicable from 1 July 2026.
+                  As per price list applicable from 15 September 2026.
                 </p>
               </div>
 
@@ -855,7 +890,7 @@ export default function SahuPearlPropertyPage({
       {/* Payment plan */}
       <section className="px-6 py-20 md:px-12 md:py-28">
         <div className="mx-auto grid max-w-[1240px] gap-12 lg:grid-cols-[0.8fr_1.2fr]">
-          <div>
+          <div className="lg:sticky lg:top-28 lg:self-start">
             <span className="text-xs font-semibold uppercase tracking-[0.3em] text-[#9b7445]">
               Buying Information
             </span>
@@ -867,10 +902,19 @@ export default function SahuPearlPropertyPage({
               <span className="italic text-[#a47e51]">payment plan.</span>
             </h2>
             <p className="mt-7 text-sm leading-8 text-[#796f63]">
-              The captured payment schedule describes an initial booking
-              amount followed by instalments connected to construction
-              milestones.
+              The updated schedule has 21 stages: 10% at booking, instalments
+              linked to construction milestones, and the final 5% on offer of
+              possession. Price list effective 15 September 2026.
             </p>
+            <a
+              href={PAYMENT_PLAN_PDF}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-8 inline-flex items-center gap-3 rounded-full bg-[#8c6942] px-7 py-4 text-sm font-semibold text-white transition hover:bg-[#6f5031]"
+            >
+              <Download size={17} />
+              Download price list &amp; payment plan (PDF)
+            </a>
           </div>
 
           <div className="rounded-3xl border border-[#e4d9ca] bg-white p-6 md:p-9">
@@ -882,32 +926,43 @@ export default function SahuPearlPropertyPage({
             </div>
 
             <div className="space-y-0">
-              {paymentStages.map(([stage, amount], index) => (
+              {paymentStages.map(([stage, percent, other], index) => (
                 <div
                   key={stage}
-                  className="flex gap-5 border-t border-[#eee5d9] py-6"
+                  className="flex items-start gap-4 border-t border-[#eee5d9] py-4 md:gap-5"
                 >
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#eee5d8] text-sm font-semibold text-[#8c6942]">
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#eee5d8] text-xs font-semibold text-[#8c6942]">
                     {index + 1}
                   </div>
-                  <div className="flex-1">
-                    <p className="text-sm font-semibold text-[#43382c]">
+                  <div className="min-w-0 flex-1">
+                    <p className="text-sm font-semibold leading-6 text-[#43382c]">
                       {stage}
                     </p>
-                    <p className="mt-2 text-sm leading-6 text-[#8c6942]">
-                      {amount}
-                    </p>
+                    {other ? (
+                      <p className="mt-1 text-xs leading-5 text-[#9b7445]">
+                        {other}
+                      </p>
+                    ) : null}
                   </div>
+                  <p className="shrink-0 font-serif text-xl text-[#8c6942]">
+                    {percent}
+                  </p>
                 </div>
               ))}
+              <div className="flex items-center justify-between gap-4 border-t border-[#d9ccb8] pt-4 text-sm font-semibold text-[#43382c]">
+                <span>Total of BSP</span>
+                <span className="font-serif text-xl text-[#8c6942]">100%</span>
+              </div>
             </div>
 
-            <p className="mt-4 rounded-xl bg-[#f7f3ed] p-5 text-xs leading-6 text-[#82776a]">
-              The source also describes construction milestones including
-              excavation, piling, raft work, basement and floor slabs,
-              plastering, flooring, doors and windows, lifts, painting,
-              services and possession. Obtain the current written schedule
-              from the promoter before making payments.
+            <p className="mt-6 rounded-xl bg-[#f7f3ed] p-5 text-xs leading-6 text-[#82776a]">
+              Construction stages can be called for payment in any sequence,
+              irrespective of the order listed. This plan is for reference
+              only and instalments may be revised by the promoter without
+              notice. Payments must be made only to the RERA collection
+              account (SLDPL Collection A/c – Sahu City Phase-2), after
+              applicable TDS. Obtain the current written schedule from the
+              promoter before making payments.
             </p>
           </div>
         </div>
@@ -955,11 +1010,47 @@ export default function SahuPearlPropertyPage({
             </table>
           </div>
 
-          <p className="mt-5 text-xs leading-6 text-[#84796d]">
-            Preferential Location Charges may apply depending on floor,
-            orientation and pool- or park-facing location. Other applicable
-            taxes, registration, meter, AMC and statutory charges should be
-            confirmed in the latest cost sheet.
+          <h3 className="mt-14 font-serif text-3xl text-[#342b22]">
+            Preferential location charges (PLC)
+          </h3>
+          <p className="mt-3 max-w-2xl text-sm leading-7 text-[#796f63]">
+            PLC, if applicable, is payable extra as a percentage of BSP,
+            based on the floor and on pool- or park-facing location.
+          </p>
+
+          <div className="mt-8 grid gap-6 md:grid-cols-2">
+            {[
+              ["Floor PLC", floorPlc],
+              ["Pool / park PLC", poolParkPlc],
+            ].map(([title, rows]) => (
+              <div
+                key={title as string}
+                className="overflow-hidden rounded-2xl border border-[#ded3c4] bg-white"
+              >
+                <p className="bg-[#f4eee5] px-6 py-4 text-xs font-semibold uppercase tracking-wider text-[#806747]">
+                  {title as string}
+                </p>
+                {(rows as string[][]).map(([floor, pct]) => (
+                  <div
+                    key={floor}
+                    className="flex items-center justify-between border-t border-[#eee5d9] px-6 py-4 text-sm"
+                  >
+                    <span className="font-medium text-[#45392d]">{floor}</span>
+                    <span className="font-serif text-lg text-[#8c6942]">{pct}</span>
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+
+          <p className="mt-6 text-xs leading-6 text-[#84796d]">
+            Additional charges include external development, external
+            electrification, fire-fighting equipment, club membership and
+            power back-up installation, and are payable extra. IFMS is not
+            part of BSP. All taxes, GST and statutory charges, AMC, meter
+            connection and registration charges are extra and demanded at
+            possession as applicable. Confirm everything in the latest cost
+            sheet.
           </p>
         </div>
       </section>

@@ -47,11 +47,11 @@ const faqAnswersBySlug: Record<string, string[]> = {
   "sahu-pearl": [
     "Sahu City Pearl is located within Sahu City Phase 2 on Main Sultanpur Road, Lucknow, opposite Alpha Public School.",
     "The supplied information lists 2 BHK, 3 BHK + 2T and 3 BHK + 3T + Store configurations.",
-    "The captured price list, stated as applicable from 1 July 2026, lists the 2 BHK BSP at ₹63,18,750. Additional charges are separate.",
-    "The same captured price list lists ₹79,67,250 for 3 BHK + 2T and ₹87,49,500 for 3 BHK + 3T + Store. Additional charges are separate.",
+    "The captured price list, stated as applicable from 15 September 2026, lists the 2 BHK BSP at ₹66,12,500. Additional charges are separate.",
+    "The same captured price list lists ₹83,39,500 for 3 BHK + 2T and ₹91,59,000 for 3 BHK + 3T + Store. Additional charges are separate.",
     "The listed amenities include swimming pool, kids' pool, clubhouse, gymnasium, kids' play area, badminton court, skating rink, jogging and cycle tracks, senior citizen area and landscaped gardens.",
     "The supplied project information lists UP RERA registration UPRERAPRJ391104/02/2024. Verify the registration and latest disclosures directly on the UP RERA portal.",
-    "The supplied schedule describes 10% of BSP at booking, followed by 5% on the 45th day and further construction-linked instalments. Confirm the current payment schedule with the promoter.",
+    "The updated 21-stage construction-linked schedule describes 10% of BSP at booking, 5% on the 45th day and further instalments tied to construction milestones, with the final 5% on offer of possession. Confirm the current payment schedule with the promoter.",
     "The supplied brochure states an approximate 15-minute journey to Lucknow Airport. Actual travel time varies with traffic, route and road conditions."
   ]
 };
@@ -325,25 +325,25 @@ function PropertyQuickOverview({ property }: { property: PropertyData }) {
           area: "1,175 sq. ft.",
           carpet: "660.37 sq. ft.",
           balcony: "98.16 sq. ft.",
-          bsp: "₹63,18,750",
+          bsp: "₹66,12,500",
         },
         {
           name: "3 BHK + 2T",
           area: "1,489 sq. ft.",
           carpet: "867.04 sq. ft.",
           balcony: "108.72 sq. ft.",
-          bsp: "₹79,67,250",
+          bsp: "₹83,39,500",
         },
         {
           name: "3 BHK + 3T + Store",
           area: "1,638 sq. ft.",
           carpet: "980.49 sq. ft.",
           balcony: "105.81 sq. ft.",
-          bsp: "₹87,49,500",
+          bsp: "₹91,59,000",
         },
       ],
       pricingNote:
-        "BSP figures are reproduced from the supplied price list stated as applicable from 1 July 2026. Confirm the latest price, additional charges and availability with the promoter.",
+        "BSP figures are reproduced from the supplied price list stated as applicable from 15 September 2026. Confirm the latest price, additional charges and availability with the promoter.",
     },
   };
 

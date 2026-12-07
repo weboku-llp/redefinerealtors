@@ -74,7 +74,7 @@ export const listings: Listing[] = [
     kind: "residential",
     status: "Ready to move",
     specs: ["2 & 3 BHK", "Sahu City Ph. 2"],
-    price: "₹63 L onwards",
+    price: "₹66 L onwards",
     image: "/images/properties/sahu-pearl.webp",
     alt: "Sahu City Pearl residential development",
     href: "/property/sahu-pearl/",

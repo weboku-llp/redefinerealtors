@@ -847,14 +847,14 @@ export const properties: PropertyData[] = [
       {
         title: "Sahu City Pearl Price and Configuration",
         paragraphs: [
-          "The captured price list is stated as applicable from 1 July 2026. The reference area is indicative; the source states that unit sale is based on carpet area. Additional charges are separate.",
+          "The captured price list is stated as applicable from 15 September 2026. The reference area is indicative; the source states that unit sale is based on carpet area. Additional charges are separate.",
         ],
         table: {
           headers: ["Configuration", "Carpet Area", "Balcony Area", "Reference Area", "BSP"],
           rows: [
-            ["2 BHK", "660.37 sq. ft.", "98.16 sq. ft.", "1,175 sq. ft.", "₹63,18,750"],
-            ["3 BHK + 2T", "867.04 sq. ft.", "108.72 sq. ft.", "1,489 sq. ft.", "₹79,67,250"],
-            ["3 BHK + 3T + Store", "980.49 sq. ft.", "105.81 sq. ft.", "1,638 sq. ft.", "₹87,49,500"],
+            ["2 BHK", "660.37 sq. ft.", "98.16 sq. ft.", "1,175 sq. ft.", "₹66,12,500"],
+            ["3 BHK + 2T", "867.04 sq. ft.", "108.72 sq. ft.", "1,489 sq. ft.", "₹83,39,500"],
+            ["3 BHK + 3T + Store", "980.49 sq. ft.", "105.81 sq. ft.", "1,638 sq. ft.", "₹91,59,000"],
           ],
         },
       },
@@ -915,14 +915,14 @@ export const properties: PropertyData[] = [
       {
         title: "Construction-Linked Payment Plan",
         paragraphs: [
-          "The captured schedule starts with 10% of BSP at booking, followed by 5% on the 45th day. Further instalments are linked with construction milestones such as excavation, piling, raft work, basement roof slab, ground-floor roof slab, subsequent floor slabs, internal plaster, flooring, doors and windows, lifts, painting, services and possession.",
-          "The source states that the final 5% of BSP becomes due on offer of possession, along with applicable IFMS, meter, AMC, registry and other charges, if any. Verify the current payment schedule with the promoter.",
+          "The updated 21-stage schedule starts with 10% of BSP at booking, followed by 5% on the 45th day, 5% on start of excavation and 10% on start of piling. A further 5% each is linked to raft concreting, basement roof slab, stilt or ground-floor roof slab and the roof slabs of the 3rd, 7th, 11th, 14th, 17th and 20th floors, followed by the top-floor slab.",
+          "Internal plaster, flooring, door and window fixing, lifts, internal painting and substation or services work are linked to 2.5% each. The final 5% of BSP becomes due on offer of possession, together with applicable IFMS, meter, AMC, registry and other charges, if any. Other charges such as EDC, FFEC, club membership, EEC, power back-up and 50% of PLC fall due at specified stages. Construction stages can be called in any sequence. Verify the current payment schedule with the promoter.",
         ],
       },
       {
         title: "Additional Charges and PLC",
         paragraphs: [
-          "The captured price sheet lists the following additional charge references. IFMS is separately listed. Preferential Location Charges may also apply according to floor and pool- or park-facing location.",
+          "The price list effective 15 September 2026 lists the following additional charge references. IFMS is separately listed. Preferential Location Charges (PLC) also apply: floor PLC is 2.5% for floors 1–3, 3.5% for floors 4–10, 3.0% for floors 11–15 and 1.0% for floors 16–20, while pool or park PLC is 2.5% for floors 1–5, 2.0% for floors 6–10, 1.5% for floors 11–15 and 1.0% for floors 16–20.",
         ],
         table: {
           headers: ["Configuration", "Additional Charges", "IFMS"],
@@ -975,7 +975,7 @@ export const properties: PropertyData[] = [
       },
     ],
     disclaimer:
-      "Prices are based on the captured price list stated as applicable from 1 July 2026. Prices, availability, charges, specifications, payment schedules and project details may change. Brochure travel times are approximate. Verify current information and RERA details before making a financial commitment.",
+      "Prices are based on the captured price list stated as applicable from 15 September 2026. Prices, availability, charges, specifications, payment schedules and project details may change. Brochure travel times are approximate. Verify current information and RERA details before making a financial commitment.",
   },
 
 ];

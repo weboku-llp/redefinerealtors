@@ -192,7 +192,7 @@ const SPECS: Record<string, SpecData> = {
   "sahu-pearl": {
     eyebrow: "RESIDENCE AT A GLANCE",
     title: "2 & 3 BHK configurations — Sahu City Pearl",
-    description: "Reference areas and prices from the Sahu City Pearl price list effective 1 July 2026.",
+    description: "Reference areas and prices from the Sahu City Pearl price list effective 15 September 2026.",
     facts: [
       { label: "Location", value: "Main Sultanpur Road, Lucknow" },
       { label: "Phase", value: "Sahu City Phase 2" },
@@ -200,11 +200,11 @@ const SPECS: Record<string, SpecData> = {
       { label: "Configurations", value: "2 BHK, 3 BHK + 2T, 3 BHK + 3T" },
     ],
     configurations: [
-      { name: "2 BHK", area: "1,175 sq. ft.", carpet: "660.37 sq. ft.", balcony: "98.16 sq. ft.", bsp: "₹63,18,750" },
-      { name: "3 BHK + 2T", area: "1,489 sq. ft.", carpet: "867.04 sq. ft.", balcony: "108.72 sq. ft.", bsp: "₹79,67,250" },
-      { name: "3 BHK + 3T + Store", area: "1,638 sq. ft.", carpet: "980.49 sq. ft.", balcony: "105.81 sq. ft.", bsp: "₹87,49,500" },
+      { name: "2 BHK", area: "1,175 sq. ft.", carpet: "660.37 sq. ft.", balcony: "98.16 sq. ft.", bsp: "₹66,12,500" },
+      { name: "3 BHK + 2T", area: "1,489 sq. ft.", carpet: "867.04 sq. ft.", balcony: "108.72 sq. ft.", bsp: "₹83,39,500" },
+      { name: "3 BHK + 3T + Store", area: "1,638 sq. ft.", carpet: "980.49 sq. ft.", balcony: "105.81 sq. ft.", bsp: "₹91,59,000" },
     ],
-    pricingNote: "BSP from supplied price list effective 1 July 2026. Confirm latest price, additional charges and availability with the promoter.",
+    pricingNote: "BSP from supplied price list effective 15 September 2026. Confirm latest price, additional charges and availability with the promoter.",
     features: ["Swimming pool & kids pool", "Clubhouse & gymnasium", "Badminton court", "Jogging & cycle tracks", "Senior citizen area"],
   },
 };
