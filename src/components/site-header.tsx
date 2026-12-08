@@ -263,9 +263,13 @@ export default function SiteHeader() {
         <div className="rr-header__top-inner">
           <span>RERA Registered · UPRERAAGT14935</span>
           <div className="rr-header__top-contact">
-            <a href="tel:+919335167888">+91 93351 67888</a>
+            <a className="rr-header__top-link" href="tel:+919335167888">
+              +91 93351 67888
+            </a>
             <span aria-hidden="true">|</span>
-            <a href="mailto:info@redefinerealtors.com">info@redefinerealtors.com</a>
+            <a className="rr-header__top-link" href="mailto:info@redefinerealtors.com">
+              info@redefinerealtors.com
+            </a>
           </div>
         </div>
       </div>

@@ -8462,12 +8462,14 @@ body.rr-preloader-active {
   gap: 12px;
 }
 
-.rr-header__top-contact a {
-  font-weight: 700;
+.rr-header__top-contact a,
+.rr-header__top-link {
+  font-weight: 700 !important;
   color: #f7f3ec;
 }
 
-.rr-header__top-contact a:hover {
+.rr-header__top-contact a:hover,
+.rr-header__top-link:hover {
   color: #d3b77e;
 }
 
