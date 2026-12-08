@@ -31,6 +31,24 @@ export const metadata: Metadata = {
   description:
     "Explore residential and commercial properties in Lucknow and Noida with Redefine Realtors. Get guidance for buying, selling and leasing property.",
   applicationName: "Redefine Realtors",
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icon.png", type: "image/png", sizes: "32x32" },
+      { url: "/icon.svg", type: "image/svg+xml" },
+      {
+        url: "/images/branding/icon-192.png",
+        type: "image/png",
+        sizes: "192x192",
+      },
+      {
+        url: "/images/branding/icon-512.png",
+        type: "image/png",
+        sizes: "512x512",
+      },
+    ],
+    apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
+  },
   openGraph: {
     title: "Redefine Realtors | Find Your Dream Property",
     description:
@@ -38,6 +56,14 @@ export const metadata: Metadata = {
     url: "https://redefinerealtors.com/",
     siteName: "Redefine Realtors",
     type: "website",
+    images: [
+      {
+        url: "/images/branding/icon-512.png",
+        width: 512,
+        height: 512,
+        alt: "Redefine Realtors",
+      },
+    ],
   },
 };
 
