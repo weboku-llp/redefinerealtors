@@ -1559,6 +1559,13 @@ img { max-width: 100%; }
   stroke-linejoin: round;
 }
 
+.floating-contact__button--wa svg {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+  stroke: none;
+}
+
 .floating-contact-label {
   position: fixed;
   z-index: 150;
@@ -8453,6 +8460,11 @@ body.rr-preloader-active {
   display: flex;
   align-items: center;
   gap: 12px;
+}
+
+.rr-header__top-contact a {
+  font-weight: 700;
+  color: #f7f3ec;
 }
 
 .rr-header__top-contact a:hover {
