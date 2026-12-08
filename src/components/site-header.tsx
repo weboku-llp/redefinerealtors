@@ -147,12 +147,21 @@ export default function SiteHeader() {
 
   useEffect(() => {
     let ticking = false;
+    // Hysteresis: shrinking the sticky header changes scrollY, so a single
+    // threshold flickers is-scrolled on/off. Enter and leave at different points.
+    const ENTER_Y = 56;
+    const LEAVE_Y = 12;
 
     const updateScroll = () => {
       if (ticking) return;
       ticking = true;
       window.requestAnimationFrame(() => {
-        setScrolled(window.scrollY > 32);
+        const y = window.scrollY;
+        setScrolled((was) => {
+          if (!was && y > ENTER_Y) return true;
+          if (was && y < LEAVE_Y) return false;
+          return was;
+        });
         ticking = false;
       });
     };
