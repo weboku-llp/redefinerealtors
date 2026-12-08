@@ -8986,22 +8986,14 @@ body.rr-preloader-active {
   backdrop-filter: blur(16px);
 }
 
+/* Keep header height stable while scrolled. Collapsing the top strip / logo
+   used to shift scrollY and make is-scrolled flicker (header blink). */
 .rr-header.is-scrolled .rr-header__top {
-  max-height: 0;
-  opacity: 0;
-  pointer-events: none;
+  background: #182820;
 }
 
 .rr-header.is-scrolled .rr-header__bar {
-  min-height: 86px;
-}
-
-.rr-header.is-scrolled .rr-header__brand-logos {
-  height: 62px;
-}
-
-.rr-header.is-scrolled .rr-header__brand-logo {
-  height: 62px;
+  min-height: 108px;
 }
 
 .rr-header.is-scrolled .rr-header__brand-logo--default {
