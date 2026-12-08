@@ -1,9 +1,22 @@
 import type { NextConfig } from "next";
 
+const isCpanel = process.env.CPANEL === "1";
+
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  // Static HTML for cPanel/Apache (upload the zip from dist-cpanel/ to public_html).
+  // Export mode cannot use Cache Components / PPR.
+  ...(isCpanel
+    ? {
+        output: "export" as const,
+        images: { unoptimized: true },
+        trailingSlash: true,
+        cacheComponents: false,
+        partialPrefetching: false,
+      }
+    : {
+        cacheComponents: true,
+        partialPrefetching: true,
+      }),
   turbopack: {
     rules: {
       "*.css": {

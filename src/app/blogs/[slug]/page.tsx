@@ -22,8 +22,6 @@ import "../blogs.css";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
-export const instant = false;
-
 export function generateStaticParams() {
   return blogPosts.map((post) => ({ slug: post.slug }));
 }

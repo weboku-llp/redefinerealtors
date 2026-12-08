@@ -31,8 +31,6 @@ import { properties } from "@/data/property-data";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
-export const instant = false;
-
 export function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }));
 }
