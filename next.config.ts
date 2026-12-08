@@ -10,6 +10,9 @@ const nextConfig: NextConfig = {
         output: "export" as const,
         images: { unoptimized: true },
         trailingSlash: true,
+        // Site is extracted to public_html/nextjs-live/ beside WordPress.
+        basePath: "/nextjs-live",
+        assetPrefix: "/nextjs-live",
         cacheComponents: false,
         partialPrefetching: false,
       }
